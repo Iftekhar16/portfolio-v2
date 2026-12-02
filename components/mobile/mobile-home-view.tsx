@@ -57,8 +57,12 @@ export const MobileHomeView = () => {
         </section>
       </main>
       {!scrolled && (
-        <div className="fixed bottom-8 left-1/2 z-30 -translate-x-1/2 text-[9px] uppercase tracking-[.2em] text-[var(--deep)]">
-          Scroll to explore <span className="ml-2 text-sm">↓</span>
+        <div className="scroll-cue fixed bottom-8 left-1/2 z-30 flex -translate-x-1/2 items-center text-[9px] uppercase tracking-[.2em] text-[var(--deep)]">
+          Scroll to explore
+          <span className="scroll-cue-arrows ml-2" aria-hidden="true">
+            <span className="scroll-cue-arrow">↓</span>
+            <span className="scroll-cue-arrow">↓</span>
+          </span>
         </div>
       )}
     </ThemeCanvas>

@@ -16,7 +16,7 @@ import { notifyInkScroll } from "../components/shared/ink-background";
 
 const sections = [
   "home",
-  "about",
+  "overview",
   "stack",
   "selected work",
   "showcase",
@@ -94,18 +94,19 @@ const HomeView = () => {
             key={name}
             onClick={() => goTo(index)}
             // className={`flex gap-2 uppercase tracking-[.16em] transition-[font-size,font-weight,color] duration-200 ease-out ${active === index ? "text-[12px] font-semibold text-[var(--deep)]" : "text-[9px] font-normal text-[var(--deep)]"}`}
-            className={`group relative flex gap-2 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--ink)] ${
+            className={`group relative flex gap-0 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--ink)] ${
               active === index
                 ? "text-[10px] font-semibold text-[var(--deep)]"
                 : "text-[9px] font-normal text-[var(--deep)]"
             }`}
           >
-            <span>0{index + 1}</span>
             <span>{name}</span>
             <span
               aria-hidden="true"
-              className={`absolute -bottom-1 right-0 h-px w-full origin-right bg-current transition-transform duration-500 ease-out ${active === index ? "scale-x-100" : "scale-x-0"}`}
-            />
+              className={`inline-flex h-3 items-center overflow-hidden transition-[width,margin-left] duration-300 ${active === index ? "ml-1.5 w-1.5" : "ml-0 w-0"}`}
+            >
+              <span className="size-1.5 shrink-0 rounded-full bg-[var(--deep)]" />
+            </span>
           </button>
         ))}
       </nav>
@@ -129,8 +130,12 @@ const HomeView = () => {
         </AnimatePresence>
       </div>
       {!scrolled && (
-        <div className="fixed bottom-8 left-1/2 z-30 -translate-x-1/2 text-[9px] uppercase tracking-[.2em] text-[var(--deep)]">
-          Scroll to explore <span className="ml-2 text-sm">↓</span>
+        <div className="scroll-cue fixed bottom-8 left-1/2 z-30 flex -translate-x-1/2 items-center text-[9px] uppercase tracking-[.2em] text-[var(--deep)]">
+          Scroll to explore
+          <span className="scroll-cue-arrows ml-2" aria-hidden="true">
+            <span className="scroll-cue-arrow">↓</span>
+            <span className="scroll-cue-arrow">↓</span>
+          </span>
         </div>
       )}
     </ThemeCanvas>
