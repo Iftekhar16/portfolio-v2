@@ -9,6 +9,10 @@ export const LenisScroll = () => {
       return;
     }
 
+    if (window.matchMedia("(max-width: 1024px)").matches) {
+      return;
+    }
+
     const lenis = new Lenis({
       smoothWheel: true,
       syncTouch: true,

@@ -13,12 +13,10 @@ export const Header = () => {
       <Link
         href="/"
         onClick={handleNavigation}
-        className="text-2xl font-black tracking-[-.09em]"
+        className="text-2xl font-black tracking-[-.09em] lg:text-[var(--ink-color-1)]"
       >
         IH
-        <span className="text-[var(--ink)] max-lg:text-[var(--primary)]">
-          .
-        </span>
+        <span className="lg:text-[var(--primary)]">.</span>
       </Link>
 
       <nav className="flex items-center gap-4 sm:gap-7">

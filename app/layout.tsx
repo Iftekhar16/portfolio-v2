@@ -6,6 +6,18 @@ import { portfolioTheme } from "../components/shared/theme";
 export const metadata: Metadata = {
   title: "Iftekhar • Portfolio",
   description: "Software Engineer | Next.js | React | Express.js | TypeScript",
+  icons: {
+    icon: [
+      {
+        url: "/favicon-light.png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/favicon-dark.png",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+  },
 };
 
 export const viewport: Viewport = {

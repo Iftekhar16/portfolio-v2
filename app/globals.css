@@ -20,6 +20,7 @@ html,
 body {
   margin: 0;
   min-height: 100%;
+  background: var(--bg);
 }
 
 .theme-canvas {
@@ -174,12 +175,12 @@ body,
 
 @media (max-width: 767px) {
   .theme-canvas {
-    min-height: calc(100dvh + 2rem);
+    min-height: calc(100svh + 2rem);
     padding-bottom: 2rem;
   }
 
   .ink-background {
-    height: calc(100dvh + 2rem);
+    height: calc(100svh + 2rem);
   }
 }
 
