@@ -64,6 +64,11 @@ void main() { gl_Position = vec4(a_position, 0.0, 1.0); }
 
 const fragmentShader = `#version 300 es
 precision highp float;
+#ifdef MOBILE
+#define FBM_STEPS 4
+#else
+#define FBM_STEPS 6
+#endif
 out vec4 outColor;
 uniform vec2 u_resolution;
 uniform float u_time;
@@ -93,7 +98,7 @@ float fbm(vec2 p) {
   float value = 0.0;
   float amplitude = 0.5;
 
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < FBM_STEPS; i++) {
     value += amplitude * noise(p);
     p = p * 2.03 + vec2(17.1, 9.2);
     amplitude *= 0.5;
@@ -137,11 +142,13 @@ void main() {
   0.78, t * 0.65, 2.0
 ) * 0.42 * step(0.5, u_cloud_count);
 
+#ifndef MOBILE
 farInk += plume(
   p,
   vec2(0.4 + cos(t * 0.045) * 0.12, -0.08 + sin(t * 0.06) * 0.08),
   0.74, t * 0.6, 8.0
 ) * 0.38 * step(1.5, u_cloud_count);
+#endif
 
 float nearInk = 0.0;
 
@@ -151,6 +158,7 @@ nearInk += plume(
   0.48, t, 13.0
 ) * 0.9 * step(2.5, u_cloud_count);
 
+#ifndef MOBILE
 nearInk += plume(
   p,
   vec2(0.3 + cos(t * 0.08) * 0.2, 0.27 + sin(t * 0.1) * 0.16),
@@ -162,6 +170,7 @@ nearInk += plume(
   vec2(0.03 + sin(t * 0.065) * 0.25, -0.46 + cos(t * 0.08) * 0.1),
   0.43, t * 1.08, 31.0
 ) * 0.7 * step(4.5, u_cloud_count);
+#endif
 
   float detail = fbm(p * 4.2 + flow(p * 1.2, t * 0.7) * 1.3 + t * 0.025);
 
@@ -237,8 +246,12 @@ export const InkBackground = ({
 
     if (!canvas || !gl) return;
 
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const shaderSource = isMobile
+      ? fragmentShader.replace("#version 300 es", "#version 300 es\n#define MOBILE")
+      : fragmentShader;
     const vertex = compile(gl, gl.VERTEX_SHADER, vertexShader);
-    const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentShader);
+    const fragment = compile(gl, gl.FRAGMENT_SHADER, shaderSource);
 
     if (!vertex || !fragment) return;
 
@@ -284,9 +297,7 @@ export const InkBackground = ({
       intensity === "subtle" ? 0.68 : intensity === "strong" ? 1.18 : 1,
     );
 
-    gl.uniform1f(cloudCount, Math.min(5, Math.max(1, count)));
-
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    gl.uniform1f(cloudCount, Math.min(isMobile ? 3 : 5, Math.max(1, count)));
     const maxPixels = isMobile ? 720_000 : 2_600_000;
     const resize = () => {
       const viewportWidth = window.visualViewport?.width ?? window.innerWidth;

@@ -160,6 +160,18 @@ body,
   isolation: isolate;
 }
 
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .ink-background {
+    height: calc(100dvh + env(safe-area-inset-bottom));
+  }
+
+  .ink-fluid-canvas,
+  .ink-soft-focus,
+  .ink-grain {
+    height: calc(100% + env(safe-area-inset-bottom));
+  }
+}
+
 .ink-soft-focus,
 .ink-grain {
   position: absolute;
