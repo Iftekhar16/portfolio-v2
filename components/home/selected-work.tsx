@@ -15,10 +15,10 @@ export const SelectedWork = () => (
     >
       <div>
         <p className="mb-4 text-[10px] uppercase tracking-[.2em] text-[var(--deep)]">
-          Selected work
+          Coding Work
         </p>
         <h2 className="text-5xl font-black tracking-[-.08em] text-[var(--ink)] sm:text-7xl">
-          SELECTED WORK
+          SELECTED PROJECTS
         </h2>
       </div>
       <Link
@@ -54,7 +54,7 @@ export const SelectedWork = () => (
               <h3 className="mb-3 text-4xl font-black tracking-[-.06em] text-[var(--ink)]">
                 {project.name}
               </h3>
-              <p className="text-sm leading-relaxed text-[var(--deep)]">
+              <p className="text-sm font-light leading-relaxed text-[var(--deep)]">
                 {project.description}
               </p>
             </div>

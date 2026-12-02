@@ -18,7 +18,7 @@ const sections = [
   "home",
   "overview",
   "stack",
-  "selected work",
+  "selected projects",
   "showcase",
   "contact",
 ];

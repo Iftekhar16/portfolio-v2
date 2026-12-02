@@ -248,7 +248,10 @@ export const InkBackground = ({
 
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const shaderSource = isMobile
-      ? fragmentShader.replace("#version 300 es", "#version 300 es\n#define MOBILE")
+      ? fragmentShader.replace(
+          "#version 300 es",
+          "#version 300 es\n#define MOBILE",
+        )
       : fragmentShader;
     const vertex = compile(gl, gl.VERTEX_SHADER, vertexShader);
     const fragment = compile(gl, gl.FRAGMENT_SHADER, shaderSource);
@@ -301,8 +304,11 @@ export const InkBackground = ({
     const maxPixels = isMobile ? 720_000 : 2_600_000;
     const resize = () => {
       const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
-      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
-      const pixelBudgetRatio = Math.sqrt(maxPixels / (viewportWidth * viewportHeight));
+      const viewportHeight =
+        window.visualViewport?.height ?? window.innerHeight;
+      const pixelBudgetRatio = Math.sqrt(
+        maxPixels / (viewportWidth * viewportHeight),
+      );
       const ratio = isMobile
         ? Math.min(window.devicePixelRatio || 1, 1)
         : Math.min(window.devicePixelRatio || 1, pixelBudgetRatio, 1.5);
