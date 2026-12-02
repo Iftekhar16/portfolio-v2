@@ -15,16 +15,21 @@ const sectionClass =
   "relative flex min-h-[calc(100svh-4rem)] items-center px-6 py-24 sm:px-10 sm:py-28";
 
 export const MobileHomeView = () => {
+  const [ready, setReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), 520);
     const handleScroll = () => setScrolled(true);
     window.addEventListener("scroll", handleScroll, {
       once: true,
       passive: true,
     });
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
@@ -33,7 +38,7 @@ export const MobileHomeView = () => {
       <Header />
       <main className="relative z-10 divide-y divide-[var(--ink)]/20">
         <section className={`${sectionClass}`}>
-          <Hero ready />
+          <Hero ready={ready} />
         </section>
         <section className={sectionClass}>
           <Summary />

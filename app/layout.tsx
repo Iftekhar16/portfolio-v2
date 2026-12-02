@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body className="bg-[#e7e5e3]">
+      <body className="bg-white">
         <ScrollToTop />
-        <div className="mx-auto min-h-screen w-full max-w-[1200px]">
+        <div className="min-h-screen w-full">
           {children}
         </div>
       </body>
