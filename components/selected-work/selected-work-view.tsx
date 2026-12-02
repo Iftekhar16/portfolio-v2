@@ -89,18 +89,19 @@ export const SelectedWorkView = () => {
           <button
             key={item.slug}
             onClick={() => goTo(index)}
-            className={`group relative flex gap-2 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--ink)] ${
+            className={`group relative flex gap-0 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--ink)] ${
               active === index
                 ? "text-[10px] font-semibold text-[var(--deep)]"
                 : "text-[9px] font-normal text-[var(--deep)]"
             }`}
           >
-            <span>0{index + 1}</span>
             <span>{item.name}</span>
             <span
               aria-hidden="true"
-              className={`absolute -bottom-1 right-0 h-px w-full origin-right bg-current transition-transform duration-500 ease-out ${active === index ? "scale-x-100" : "scale-x-0"}`}
-            />
+              className={`inline-flex h-3 items-center overflow-hidden transition-[width,margin-left] duration-300 ${active === index ? "ml-1.5 w-1.5" : "ml-0 w-0"}`}
+            >
+              <span className="size-1.5 shrink-0 rounded-full bg-[var(--deep)]" />
+            </span>
           </button>
         ))}
       </nav>

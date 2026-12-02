@@ -24,7 +24,7 @@ export const Summary = () => {
           transition={{ duration: 0.71, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="mb-7 text-6xl font-black tracking-[-.08em] text-[var(--ink)] sm:text-8xl"
         >
-          ABOUT ME
+          OVERVIEW
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 16 }}

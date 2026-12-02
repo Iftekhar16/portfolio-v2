@@ -286,11 +286,18 @@ export const InkBackground = ({
 
     gl.uniform1f(cloudCount, Math.min(5, Math.max(1, count)));
 
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const maxPixels = isMobile ? 720_000 : 2_600_000;
     const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
+      const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      const pixelBudgetRatio = Math.sqrt(maxPixels / (viewportWidth * viewportHeight));
+      const ratio = isMobile
+        ? Math.min(window.devicePixelRatio || 1, 1)
+        : Math.min(window.devicePixelRatio || 1, pixelBudgetRatio, 1.5);
 
-      canvas.width = Math.max(1, Math.floor(window.innerWidth * ratio));
-      canvas.height = Math.max(1, Math.floor(window.innerHeight * ratio));
+      canvas.width = Math.max(1, Math.floor(viewportWidth * ratio));
+      canvas.height = Math.max(1, Math.floor(viewportHeight * ratio));
 
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
@@ -309,6 +316,7 @@ export const InkBackground = ({
 
     let frame = 0;
     let lastFrame = performance.now();
+    let lastRender = 0;
     let animationTime = 0;
     let elapsed = 0;
 
@@ -317,9 +325,15 @@ export const InkBackground = ({
     const easing = cubicBezier(0.274, 0.626, 0, 0.971);
 
     const draw = (now: number) => {
+      if (isMobile && now - lastRender < 1000 / 45) {
+        frame = requestAnimationFrame(draw);
+        return;
+      }
+
       const delta = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
 
       lastFrame = now;
+      lastRender = now;
       elapsed += delta;
 
       const burstProgress = Math.min(
