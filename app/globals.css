@@ -172,6 +172,17 @@ body,
   }
 }
 
+@media (max-width: 767px) {
+  .theme-canvas {
+    min-height: calc(100dvh + 2rem);
+    padding-bottom: 2rem;
+  }
+
+  .ink-background {
+    height: calc(100dvh + 2rem);
+  }
+}
+
 .ink-soft-focus,
 .ink-grain {
   position: absolute;

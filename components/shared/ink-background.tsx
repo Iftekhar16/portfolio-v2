@@ -319,6 +319,7 @@ export const InkBackground = ({
     let scrollBurstStarted = -Infinity;
 
     const handlePortfolioScroll = () => {
+      if (window.matchMedia("(max-width: 1024px)").matches) return;
       scrollBurstStarted = performance.now();
     };
 

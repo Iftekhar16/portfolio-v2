@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Cursor } from "./cursor";
 import { InkBackground } from "./ink-background";
 import { portfolioTheme } from "./theme";
-import { PullToRefresh } from "./pull-to-refresh";
 
 const INK_COLORS: [string, string] = [
   portfolioTheme.inkColor1,
@@ -52,7 +51,6 @@ export const ThemeCanvas = ({ children }: { children: React.ReactNode }) => {
       <div className="theme-content relative z-10">
         {children}
         <Cursor />
-        <PullToRefresh />
       </div>
     </div>
   );
