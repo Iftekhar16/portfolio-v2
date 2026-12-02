@@ -73,9 +73,9 @@ export const AboutView = () => {
           <button
             key={label}
             onClick={() => goTo(index)}
-            className={`group relative flex gap-0 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--ink)] ${
+            className={`group relative flex items-center gap-0 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--ink)] ${
               active === index
-                ? "text-[10px] font-semibold text-[var(--deep)]"
+                ? "text-[11px] font-semibold text-[var(--deep)]"
                 : "text-[9px] font-normal text-[var(--deep)]"
             }`}
           >

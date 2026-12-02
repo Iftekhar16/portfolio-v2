@@ -4,8 +4,8 @@ const titleLines = ["IFTEKHAR", "HOSSAIN"];
 
 export const Hero = ({ ready }: { ready: boolean }) => (
   <div className="mx-auto max-w-5xl">
-    <p className="mb-5 text-[10px] uppercase tracking-[.25em] text-[var(--deep)]">
-      Portfolio
+    <p className="mb-3 ml-0.5 text-[10px] uppercase tracking-[.25em] text-[var(--deep)]">
+      Hey! It&apos;s
     </p>
     <motion.h1 className="text-[clamp(3.8rem,12vw,9.5rem)] font-black leading-[.82] tracking-[-.09em] text-[var(--ink)]">
       {titleLines.map((line, lineIndex) => (
@@ -35,9 +35,11 @@ export const Hero = ({ ready }: { ready: boolean }) => (
       initial={{ opacity: 0, y: 10 }}
       animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
       transition={{ delay: 0.2, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="mt-6 flex max-w-2xl flex-col justify-between gap-5 uppercase tracking-[.14em] text-[var(--deep)] sm:flex-row sm:items-end"
+      className="mt-5 ml-.05 flex max-w-2xl flex-col justify-between gap-5 uppercase tracking-[.14em] text-[var(--deep)] sm:flex-row sm:items-center"
     >
-      <span className="tracking-[.1em] text-[10px]">Software engineer</span>
+      <span className="tracking-[.1em] text-lg font-medium">
+        Software engineer
+      </span>
       <span className="uppercase tracking-[.1em] text-[10px]">
         {/* building intuitive user experiences */}
         engineering modern web applications
