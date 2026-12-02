@@ -38,7 +38,8 @@ export const CopyEmailButton = () => {
       <div
         role="status"
         aria-live="polite"
-        className={`pointer-events-none fixed bottom-7 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full bg-[var(--deep)] px-4 py-3 text-[10px] uppercase tracking-[.14em] text-white transition-all duration-300 ${copied ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+        // className={`pointer-events-none fixed bottom-7 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full bg-[var(--deep)] px-4 py-3 text-[10px] uppercase tracking-[.14em] text-[var(--ink)] transition-all duration-300 ${copied ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+        className={`pointer-events-none fixed bottom-7 right-7 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full bg-[var(--deep)] px-4 py-3 text-[10px] text-[var(--primary)] uppercase tracking-[.14em] transition-all duration-300 ${copied ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
       >
         <Check size={14} strokeWidth={2.5} aria-hidden="true" />
         Email copied

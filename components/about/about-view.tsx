@@ -8,6 +8,7 @@ import { Contact } from "./contact";
 import { Education } from "./education";
 import { Experience } from "./experience";
 import { Intro } from "./intro";
+import { notifyInkScroll } from "../shared/ink-background";
 
 const labels = ["about", "experience", "education", "contact"];
 
@@ -18,6 +19,7 @@ export const AboutView = () => {
     (next: number) => {
       const target = Math.max(0, Math.min(3, next));
       if (target === active || lock.current) return;
+      notifyInkScroll();
       lock.current = true;
       setActive(target);
       window.setTimeout(() => {

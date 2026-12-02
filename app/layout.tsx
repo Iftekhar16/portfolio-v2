@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ScrollToTop } from "../components/shared/scroll-to-top";
+import { portfolioTheme } from "../components/shared/theme";
 
 export const metadata: Metadata = {
   title: "Iftekhar • Portfolio",
@@ -9,12 +10,26 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body className="bg-white">
+    <html
+      lang="en"
+      style={
+        {
+          "--bg": portfolioTheme.surface,
+          "--primary": portfolioTheme.primary,
+          "--ink": portfolioTheme.ink,
+          "--deep": portfolioTheme.deep,
+          "--glow": portfolioTheme.glow,
+          "--ink-color-1": portfolioTheme.inkColor1,
+          "--ink-color-2": portfolioTheme.inkColor2,
+          "--grain-opacity": portfolioTheme.grainOpacity,
+          "--grain-size": portfolioTheme.grainSize,
+          "--ink-overlay-blur": portfolioTheme.overlayBlur,
+        } as React.CSSProperties
+      }
+    >
+      <body className="bg-[var(--bg)]">
         <ScrollToTop />
-        <div className="min-h-screen w-full">
-          {children}
-        </div>
+        <div className="min-h-screen w-full">{children}</div>
       </body>
     </html>
   );

@@ -12,6 +12,7 @@ import { Header } from "../components/shared/header";
 import { ThemeCanvas } from "../components/shared/theme-canvas";
 import { MobileHomeView } from "../components/mobile/mobile-home-view";
 import { useDesktopLayout } from "../components/shared/use-desktop-layout";
+import { notifyInkScroll } from "../components/shared/ink-background";
 
 const sections = [
   "home",
@@ -33,6 +34,7 @@ const HomeView = () => {
       const target = Math.max(0, Math.min(sections.length - 1, next));
       if (target === active || lock.current) return;
 
+      notifyInkScroll();
       lock.current = true;
       setActive(target);
       setScrolled(true);

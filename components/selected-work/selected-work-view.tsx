@@ -6,6 +6,7 @@ import { projects } from "../../lib/data";
 import { Header } from "../shared/header";
 import { ThemeCanvas } from "../shared/theme-canvas";
 import { ProjectDetail } from "./project-detail";
+import { notifyInkScroll } from "../shared/ink-background";
 
 export const SelectedWorkView = () => {
   const [active, setActive] = useState(() => {
@@ -27,6 +28,7 @@ export const SelectedWorkView = () => {
     const target = Math.max(0, Math.min(projects.length - 1, next));
     if (target === activeRef.current || lock.current) return;
 
+    notifyInkScroll();
     lock.current = true;
     activeRef.current = target;
     setActive(target);

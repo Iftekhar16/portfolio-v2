@@ -40,7 +40,7 @@ export const StackSection = () => (
                   }}
                   className="group flex min-w-[56px] flex-col items-center gap-2 text-center max-lg:cursor-default"
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-transparent p-3 transition-colors duration-300 group-hover:bg-[var(--glow)] max-lg:bg-[var(--glow)] max-lg:transition-none">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-transparent p-3 transition-colors duration-300 group-hover:bg-black/10 max-lg:bg-black/10 max-lg:transition-none">
                     {icon && (
                       <span
                         role="img"

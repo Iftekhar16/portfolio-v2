@@ -11,8 +11,9 @@
 }
 
 ::selection {
-  background-color: #c45850;
-  color: #ffffff;
+  background-color: var(--ink-color-1);
+  /* background-color: #243642; */
+  color: var(--ink);
 }
 
 html,
@@ -22,7 +23,7 @@ body {
 }
 
 .theme-canvas {
-  background-color: var(--bg, #ffffff);
+  background-color: var(--bg);
 }
 
 .theme-content {
@@ -35,8 +36,8 @@ body {
 }
 body {
   overflow-x: hidden;
-  background: #ffffff;
-  color: #ffffff;
+  background: var(--bg);
+  color: var(--ink);
 }
 h1,
 h2,
@@ -80,20 +81,20 @@ body::-webkit-scrollbar,
 html::-webkit-scrollbar-track,
 body::-webkit-scrollbar-track,
 *::-webkit-scrollbar-track {
-  background: #ffffff !important;
+  background: var(--bg) !important;
 }
 
 html::-webkit-scrollbar-thumb,
 body::-webkit-scrollbar-thumb,
 *::-webkit-scrollbar-thumb {
-  background: #a9443f !important;
+  background: var(--primary) !important;
   border-radius: 999px;
 }
 
 html::-webkit-scrollbar-thumb:hover,
 body::-webkit-scrollbar-thumb:hover,
 *::-webkit-scrollbar-thumb:hover {
-  background: #a9443f !important;
+  background: var(--primary) !important;
 }
 
 /* Firefox */
@@ -101,11 +102,10 @@ html,
 body,
 * {
   scrollbar-width: thin;
-  scrollbar-color: #a9443f #ffffff;
+  scrollbar-color: var(--primary) var(--bg);
 }
 
 .ink-background {
-  --ink-overlay-blur: 15px;
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -137,9 +137,10 @@ body,
 .ink-soft-focus {
   z-index: 2;
   inset: -3%;
-  background: rgb(255 255 255 / 5%);
+  background: color-mix(in srgb, var(--bg) 5%, transparent);
   backdrop-filter: blur(var(--ink-overlay-blur)) saturate(1.18) contrast(1.04);
-  -webkit-backdrop-filter: blur(var(--ink-overlay-blur)) saturate(1.18) contrast(1.04);
+  -webkit-backdrop-filter: blur(var(--ink-overlay-blur)) saturate(1.18)
+    contrast(1.04);
 }
 
 .ink-grain {

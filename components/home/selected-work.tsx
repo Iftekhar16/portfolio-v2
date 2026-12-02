@@ -40,7 +40,7 @@ export const SelectedWork = () => (
               delay: index * 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="group relative flex h-full min-h-80 flex-col justify-between overflow-hidden rounded-2xl border border-[var(--deep)]/25 bg-black/10 p-5 text-[var(--ink)] shadow-[0_12px_30px_rgb(0_0_0/6%)] transition-colors duration-300 hover:border-[var(--deep)]"
+            className="group relative flex h-full min-h-80 flex-col justify-between overflow-hidden rounded-2xl bg-black/10 p-5 text-[var(--ink)] shadow-[0_12px_30px_rgb(0_0_0/6%)] transition-colors duration-300"
           >
             <div className="z-10">
               <div className="mb-12 flex justify-between text-[9px] uppercase tracking-[.15em] text-[var(--deep)]">

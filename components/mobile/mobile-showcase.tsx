@@ -35,7 +35,7 @@ export const MobileShowcase = () => (
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${item.title} in a new tab`}
-            className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-5 py-3 text-white no-underline focus-visible:outline-offset-[-4px] focus-visible:[outline:2px_solid_white]"
+            className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-5 py-3 text-[var(--ink)] no-underline focus-visible:outline-offset-[-4px] focus-visible:[outline:2px_solid_var(--ink)]"
           >
             <h3 className="m-0 text-3xl leading-none">{item.title}</h3>
             <ExternalLink className="shrink-0" size={13} aria-hidden="true" />
