@@ -75,10 +75,10 @@ export const Experience = () => (
           {/* </div> */}
 
           <div
-            className={`w-full pb-7 mb-7 ${index !== experience.length - 1 ? "border-b border-[var(--ink)]/20" : ""}`}
+            className={`w-full pb-7 mb-7 ${index !== experience.length - 1 ? "border-b border-[var(--ink)]/50" : ""}`}
           >
-            <div className="mb-1 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
-              <h3 className="text-3xl font-black tracking-[-.04em] text-[var(--ink)]">
+            <div className="mb-1 flex flex-col sm:flex-row sm:justify-between sm:gap-4">
+              <h3 className="text-3xl font-black text-[var(--ink)]">
                 {item.role}
               </h3>
               <span className="text-[10px] uppercase tracking-[.14em] text-[var(--deep)]">

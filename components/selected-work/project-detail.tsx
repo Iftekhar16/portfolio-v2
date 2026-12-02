@@ -29,7 +29,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
         {project.name}
       </p>
       {project.isArchived && (
-        <p className="absolute flex items-center gap-1 -top-2 -right-20 text-[10px] font-medium bg-[var(--deep)] text-white rounded-full px-3 py-2">
+        <p className="absolute flex items-center gap-1 -top-2 -right-20 text-[10px] font-medium bg-[var(--deep)] text-[var(--primary)] rounded-full px-3 py-2">
           <Archive size={15} strokeWidth={2.5} />
           Archived
         </p>
@@ -51,7 +51,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
             delay: 0.18 + index * 0.05,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="rounded-full border border-[var(--deep)]/30 px-3 py-1.5 text-[9px] uppercase tracking-[.1em] text-[var(--deep)]"
+          className="rounded-full border border-[var(--deep)]/30 bg-black/10 px-3 py-1.5 text-[9px] uppercase tracking-[.1em] text-[var(--deep)]"
         >
           {tag}
         </motion.span>

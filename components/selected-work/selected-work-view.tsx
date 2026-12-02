@@ -6,6 +6,7 @@ import { projects } from "../../lib/data";
 import { Header } from "../shared/header";
 import { ThemeCanvas } from "../shared/theme-canvas";
 import { ProjectDetail } from "./project-detail";
+import { notifyInkScroll } from "../shared/ink-background";
 
 export const SelectedWorkView = () => {
   const [active, setActive] = useState(() => {
@@ -27,6 +28,7 @@ export const SelectedWorkView = () => {
     const target = Math.max(0, Math.min(projects.length - 1, next));
     if (target === activeRef.current || lock.current) return;
 
+    notifyInkScroll();
     lock.current = true;
     activeRef.current = target;
     setActive(target);
@@ -82,7 +84,6 @@ export const SelectedWorkView = () => {
   return (
     <ThemeCanvas>
       <Header />
-      <div className="pointer-events-none fixed -bottom-32 -left-20 z-0 h-96 w-1/2 rounded-full bg-[var(--glow)] blur-[90px]" />
       <nav className="fixed right-[6vw] top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 2xl:flex">
         {projects.map((item, index) => (
           <button

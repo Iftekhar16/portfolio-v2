@@ -9,10 +9,10 @@ import { StackSection } from "../components/home/stack-section";
 import { Summary } from "../components/home/summary";
 import { Showcase } from "../components/home/showcase";
 import { Header } from "../components/shared/header";
-import { Loader } from "../components/shared/loader";
 import { ThemeCanvas } from "../components/shared/theme-canvas";
 import { MobileHomeView } from "../components/mobile/mobile-home-view";
 import { useDesktopLayout } from "../components/shared/use-desktop-layout";
+import { notifyInkScroll } from "../components/shared/ink-background";
 
 const sections = [
   "home",
@@ -34,6 +34,7 @@ const HomeView = () => {
       const target = Math.max(0, Math.min(sections.length - 1, next));
       if (target === active || lock.current) return;
 
+      notifyInkScroll();
       lock.current = true;
       setActive(target);
       setScrolled(true);
@@ -45,7 +46,7 @@ const HomeView = () => {
   );
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 1150);
+    const timer = window.setTimeout(() => setReady(true), 520);
     const wheel = (event: WheelEvent) => {
       event.preventDefault();
       if (Math.abs(event.deltaY) > 8)
@@ -87,9 +88,6 @@ const HomeView = () => {
   return (
     <ThemeCanvas>
       <Header />
-      {!ready && <Loader />}
-      <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_50%_50%,#fff8f6_0%,transparent_48%)]" />
-      <div className="pointer-events-none fixed -bottom-32 -left-20 z-0 h-96 w-1/2 rounded-full bg-[var(--glow)] blur-[90px]" />
       <nav className="fixed right-[6vw] top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 2xl:flex">
         {sections.map((name, index) => (
           <button

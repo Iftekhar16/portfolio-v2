@@ -26,7 +26,7 @@ export const Education = () => (
     >
       EDUCATION
     </motion.h2>
-    <div className="border-t border-[var(--ink)]">
+    <div>
       {education.map(([degree, school, years], index) => (
         <motion.div
           key={degree}
@@ -38,7 +38,9 @@ export const Education = () => (
             delay: 0.2 + index * 0.1,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="grid gap-3 border-b border-[var(--ink)] py-6 sm:grid-cols-[90px_1fr_120px]"
+          className={`grid gap-3 py-6 sm:grid-cols-[90px_1fr_120px] ${
+            index > 0 ? "border-t border-[var(--ink)]/50" : ""
+          }`}
         >
           <span className="text-xs text-[var(--deep)]">0{index + 1}</span>
           <div>

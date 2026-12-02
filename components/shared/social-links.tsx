@@ -49,7 +49,7 @@ export const SocialLinks = () => (
             <span
               role="img"
               aria-label={`${name} icon`}
-              className="h-full w-full bg-[var(--bg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
+              className="h-full w-full bg-[var(--primary)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
               style={{
                 WebkitMaskImage: `url(${socialIcons[slug]})`,
                 maskImage: `url(${socialIcons[slug]})`,

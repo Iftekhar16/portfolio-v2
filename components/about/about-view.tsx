@@ -8,6 +8,7 @@ import { Contact } from "./contact";
 import { Education } from "./education";
 import { Experience } from "./experience";
 import { Intro } from "./intro";
+import { notifyInkScroll } from "../shared/ink-background";
 
 const labels = ["about", "experience", "education", "contact"];
 
@@ -18,6 +19,7 @@ export const AboutView = () => {
     (next: number) => {
       const target = Math.max(0, Math.min(3, next));
       if (target === active || lock.current) return;
+      notifyInkScroll();
       lock.current = true;
       setActive(target);
       window.setTimeout(() => {
@@ -66,7 +68,6 @@ export const AboutView = () => {
   return (
     <ThemeCanvas>
       <Header />
-      <div className="pointer-events-none fixed -bottom-32 -left-20 z-0 h-96 w-1/2 rounded-full bg-[var(--glow)] blur-[90px]" />
       <nav className="fixed right-[6vw] top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 2xl:flex">
         {labels.map((label, index) => (
           <button
