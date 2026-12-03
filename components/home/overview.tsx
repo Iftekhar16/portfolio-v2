@@ -1,7 +1,7 @@
 import { getExperience } from "@/lib/hooks/getExperience";
 import { motion } from "framer-motion";
 
-export const Summary = () => {
+export const Overview = () => {
   const experience = getExperience();
   return (
     <div className="max-w-5xl">

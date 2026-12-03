@@ -23,7 +23,7 @@ export const Header = () => {
         <AnimatedLink href="/" onClick={handleNavigation}>
           Home
         </AnimatedLink>
-        <AnimatedLink href="/selected-work" onClick={handleNavigation}>
+        <AnimatedLink href="/selected-projects" onClick={handleNavigation}>
           Selected Projects
         </AnimatedLink>
         <AnimatedLink href="/about" onClick={handleNavigation}>

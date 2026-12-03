@@ -2,14 +2,14 @@ import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { showcase } from "../../lib/data";
 
-export const MobileShowcase = () => (
+export const MobileDesignShowcase = () => (
   <div className="w-full">
     <div className="mb-8">
       <p className="mb-4 text-[10px] uppercase tracking-[0.2em] text-[var(--deep)]">
         Design archive
       </p>
       <h2 className="text-[length:clamp(3rem,14vw,4.5rem)] font-black leading-none tracking-[0.01rem] text-[var(--ink)]">
-        SHOWCASE
+        DESIGN SHOWCASE
       </h2>
     </div>
 

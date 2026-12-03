@@ -99,7 +99,7 @@ export const MobileProjectDetail = ({ project }: { project: Project }) => (
         ))}
       </ul>
     </motion.div>
-    {/* Project details are intentionally hidden from the selected work view. */}
+    {/* Project details are intentionally hidden from the selected projects view. */}
     {project.url ? (
       <motion.a
         href={project.url}

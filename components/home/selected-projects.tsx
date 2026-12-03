@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { projects } from "../../lib/data";
 
-export const SelectedWork = () => (
+export const SelectedProjects = () => (
   <div>
     <motion.div
       initial={{ opacity: 0, y: 18 }}
@@ -22,7 +22,7 @@ export const SelectedWork = () => (
         </h2>
       </div>
       <Link
-        href="/selected-work?project=0"
+        href="/selected-projects?project=0"
         className="hidden text-[10px] uppercase tracking-[.18em] text-[var(--deep)] underline-offset-4 underline hover:no-underline sm:block"
       >
         View all
@@ -30,7 +30,7 @@ export const SelectedWork = () => (
     </motion.div>
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {projects.map((project, index) => (
-        <Link href={`/selected-work?project=${index}`} key={project.slug}>
+        <Link href={`/selected-projects?project=${index}`} key={project.slug}>
           <motion.article
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

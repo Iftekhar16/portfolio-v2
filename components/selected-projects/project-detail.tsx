@@ -96,7 +96,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
         ))}
       </ul>
     </motion.div>
-    {/* Project details are intentionally hidden from the selected work view. */}
+    {/* Project details are intentionally hidden from the selected projects view. */}
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}

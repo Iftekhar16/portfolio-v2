@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Contact } from "../about/contact";
 import { Education } from "../about/education";
 import { Experience } from "../about/experience";
-import { Intro } from "../about/intro";
+import { AboutIntro } from "../about/about-intro";
 import { Header } from "../shared/header";
 import { ThemeCanvas } from "../shared/theme-canvas";
 import { LenisScroll } from "../shared/lenis-scroll";
@@ -24,7 +24,7 @@ export const MobileAboutView = () => (
         transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
         className={sectionClass}
       >
-        <Intro />
+        <AboutIntro />
       </motion.section>
       <motion.section
         initial={{ opacity: 0, y: 20 }}

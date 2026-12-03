@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { skillGroups } from "../../lib/data";
 import { skillIcons } from "../svg/skill-icons";
 
-export const StackSection = () => (
+export const ToolsSection = () => (
   <div className="mx-auto">
     <p className="mb-4 text-[10px] uppercase tracking-[.2em] text-[var(--deep)]">
       Tools of the trade
@@ -14,7 +14,7 @@ export const StackSection = () => (
       TOOLS I USE
     </h2>
 
-    <div className="space-y-2">
+    <div className="space-y-3">
       {skillGroups.map((group, groupIndex) => (
         <div
           key={group.name}
@@ -38,7 +38,7 @@ export const StackSection = () => (
                     duration: 0.8,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group flex min-w-[56px] flex-col items-center gap-2 text-center max-lg:cursor-default"
+                  className="group flex min-w-[56px] flex-col items-center gap-1 text-center max-lg:cursor-default"
                 >
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-transparent p-3 transition-colors duration-300 group-hover:bg-[var(--bg)]/50 max-lg:bg-[var(--bg)]/50 max-lg:transition-none">
                     {icon && (

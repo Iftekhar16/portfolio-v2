@@ -7,7 +7,7 @@ import { ThemeCanvas } from "../shared/theme-canvas";
 import { Contact } from "./contact";
 import { Education } from "./education";
 import { Experience } from "./experience";
-import { Intro } from "./intro";
+import { AboutIntro } from "./about-intro";
 import { notifyInkScroll } from "../shared/ink-background";
 
 const labels = ["about", "experience", "education", "contact"];
@@ -99,7 +99,7 @@ export const AboutView = () => {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="w-full max-w-6xl"
           >
-            {active === 0 && <Intro />}
+            {active === 0 && <AboutIntro />}
             {active === 1 && <Experience />}
             {active === 2 && <Education />}
             {active === 3 && <Contact />}

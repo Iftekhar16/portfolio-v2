@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-export const Intro = () => (
+export const AboutIntro = () => (
   <div className="max-w-4xl">
     <motion.p
       initial={{ opacity: 0, y: 14 }}

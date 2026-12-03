@@ -8,21 +8,27 @@ import { ThemeCanvas } from "../shared/theme-canvas";
 import { ProjectDetail } from "./project-detail";
 import { notifyInkScroll } from "../shared/ink-background";
 
-export const SelectedWorkView = () => {
-  const [active, setActive] = useState(() => {
-    const queryIndex =
-      typeof window === "undefined"
-        ? -1
-        : Number(new URLSearchParams(window.location.search).get("project"));
-    return Number.isInteger(queryIndex) &&
-      queryIndex >= 0 &&
-      queryIndex < projects.length
-      ? queryIndex
-      : 0;
-  });
+export const SelectedProjectsView = () => {
+  const [active, setActive] = useState(0);
   const activeRef = useRef(active);
   const lock = useRef(false);
   const unlockTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    const queryIndex = Number(
+      new URLSearchParams(window.location.search).get("project"),
+    );
+    if (
+      Number.isInteger(queryIndex) &&
+      queryIndex >= 0 &&
+      queryIndex < projects.length
+    ) {
+      activeRef.current = queryIndex;
+      // The URL is the source of truth when this page is opened from a project card.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActive(queryIndex);
+    }
+  }, []);
 
   const goTo = useCallback((next: number) => {
     const target = Math.max(0, Math.min(projects.length - 1, next));

@@ -4,10 +4,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Contact } from "../components/home/contact";
 import { Hero } from "../components/home/hero";
-import { SelectedWork } from "../components/home/selected-work";
-import { StackSection } from "../components/home/stack-section";
-import { Summary } from "../components/home/summary";
-import { Showcase } from "../components/home/showcase";
+import { SelectedProjects } from "../components/home/selected-projects";
+import { ToolsSection } from "../components/home/tools-section";
+import { Overview } from "../components/home/overview";
+import { DesignShowcase } from "../components/home/design-showcase";
 import { Header } from "../components/shared/header";
 import { ThemeCanvas } from "../components/shared/theme-canvas";
 import { MobileHomeView } from "../components/mobile/mobile-home-view";
@@ -121,10 +121,10 @@ const HomeView = () => {
             className="w-full max-w-6xl"
           >
             {active === 0 && <Hero ready={ready} />}
-            {active === 1 && <Summary />}
-            {active === 2 && <StackSection />}
-            {active === 3 && <SelectedWork />}
-            {active === 4 && <Showcase />}
+            {active === 1 && <Overview />}
+            {active === 2 && <ToolsSection />}
+            {active === 3 && <SelectedProjects />}
+            {active === 4 && <DesignShowcase />}
             {active === 5 && <Contact />}
           </motion.section>
         </AnimatePresence>

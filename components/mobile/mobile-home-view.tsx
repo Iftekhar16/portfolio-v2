@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { Contact } from "../home/contact";
 import { Hero } from "../home/hero";
-import { SelectedWork } from "../home/selected-work";
-import { MobileShowcase } from "./mobile-showcase";
-import { StackSection } from "../home/stack-section";
-import { Summary } from "../home/summary";
+import { SelectedProjects } from "../home/selected-projects";
+import { MobileDesignShowcase } from "./mobile-design-showcase";
+import { ToolsSection } from "../home/tools-section";
+import { Overview } from "../home/overview";
 import { Header } from "../shared/header";
 import { ThemeCanvas } from "../shared/theme-canvas";
 import { LenisScroll } from "../shared/lenis-scroll";
@@ -41,16 +41,16 @@ export const MobileHomeView = () => {
           <Hero ready={ready} />
         </section>
         <section className={sectionClass}>
-          <Summary />
+          <Overview />
         </section>
         <section className={sectionClass}>
-          <StackSection />
+          <ToolsSection />
         </section>
         <section className={sectionClass}>
-          <SelectedWork />
+          <SelectedProjects />
         </section>
         <section className={`${sectionClass} overflow-hidden`}>
-          <MobileShowcase />
+          <MobileDesignShowcase />
         </section>
         <section className={sectionClass}>
           <Contact />
