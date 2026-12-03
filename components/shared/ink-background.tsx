@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { portfolioTheme } from "./theme";
 
 type InkIntensity = "subtle" | "medium" | "strong";
@@ -234,6 +234,7 @@ export const InkBackground = ({
   className = "",
 }: InkBackgroundProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [hasRendered, setHasRendered] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -301,7 +302,8 @@ export const InkBackground = ({
     );
 
     gl.uniform1f(cloudCount, Math.min(isMobile ? 3 : 5, Math.max(1, count)));
-    const maxPixels = isMobile ? 720_000 : 2_600_000;
+    // Bound shader work on high-density displays while keeping the same effect.
+    const maxPixels = isMobile ? 560_000 : 1_600_000;
     const resize = () => {
       const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
       const viewportHeight =
@@ -337,6 +339,7 @@ export const InkBackground = ({
     let lastRender = 0;
     let animationTime = 0;
     let elapsed = 0;
+    let hasPainted = false;
 
     const animationDuration = 2.5;
     // const easing = cubicBezier(0.274, 0.626, 0, 0.971);
@@ -374,6 +377,11 @@ export const InkBackground = ({
       gl.uniform1f(time, animationTime);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
+      if (!hasPainted) {
+        hasPainted = true;
+        setHasRendered(true);
+      }
+
       frame = requestAnimationFrame(draw);
     };
 
@@ -408,7 +416,7 @@ export const InkBackground = ({
     >
       <canvas ref={canvasRef} className="ink-fluid-canvas" />
       <div className="ink-soft-focus" />
-      <div className="ink-grain" />
+      {revealed && hasRendered && <div className="ink-grain" />}
     </div>
   );
 };

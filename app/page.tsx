@@ -25,7 +25,7 @@ const sections = [
 
 const HomeView = () => {
   const [active, setActive] = useState(0);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const lock = useRef(false);
 
@@ -110,7 +110,7 @@ const HomeView = () => {
           </button>
         ))}
       </nav>
-      <div className="relative z-10 flex min-h-screen items-center justify-center overflow-hidden px-6 py-24">
+      <main className="relative z-10 flex min-h-screen items-center justify-center overflow-hidden px-6 py-24">
         <AnimatePresence mode="wait">
           <motion.section
             key={active}
@@ -128,7 +128,7 @@ const HomeView = () => {
             {active === 5 && <Contact />}
           </motion.section>
         </AnimatePresence>
-      </div>
+      </main>
       {!scrolled && (
         <div className="scroll-cue fixed bottom-8 left-1/2 z-30 flex -translate-x-1/2 items-center text-[9px] uppercase tracking-[.2em] text-[var(--deep)]">
           Scroll to explore

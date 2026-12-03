@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ScrollToTop } from "../components/shared/scroll-to-top";
 import { portfolioTheme } from "../components/shared/theme";
+
+const bebasNeue = localFont({
+  src: "../public/fonts/BebasNeue/BebasNeue-Regular.ttf",
+  display: "swap",
+  variable: "--font-display",
+});
 
 export const metadata: Metadata = {
   title: "Iftekhar Hossain • Software Engineer",
@@ -29,6 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
+      className={bebasNeue.variable}
       lang="en"
       style={
         {

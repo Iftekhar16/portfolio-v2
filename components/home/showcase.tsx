@@ -319,7 +319,7 @@ export const Showcase = () => (
                 alt=""
                 width={1000}
                 height={1000}
-                sizes="100vw"
+                sizes="(max-width: 639px) 13rem, (max-width: 1023px) 33vw, 25vw"
                 className={[
                   "block h-full w-full object-cover",
                   imageColorTransition,

@@ -10,7 +10,6 @@ export const Header = () => {
 
   return (
     <header className="fixed left-[6vw] right-[6vw] top-7 z-30 flex items-center justify-between text-[10px] uppercase tracking-[.2em] text-[var(--ink)] max-lg:left-0 max-lg:right-0 max-lg:top-0 max-lg:bg-[var(--bg)] max-lg:px-6 max-lg:py-5 max-lg:text-[var(--ink)] sm:max-lg:px-10">
-      <div className="lg:hidden ink-grain" />
       <Link
         href="/"
         onClick={handleNavigation}

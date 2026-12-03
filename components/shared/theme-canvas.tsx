@@ -12,30 +12,45 @@ const INK_COLORS: [string, string] = [
 
 export const ThemeCanvas = ({ children }: { children: React.ReactNode }) => {
   const [cloudsVisible, setCloudsVisible] = useState(false);
-  const [contentReady, setContentReady] = useState(false);
 
   useEffect(() => {
-    let contentTimer: number | undefined;
+    let firstFrame: number | undefined;
+    let secondFrame: number | undefined;
+
     const reveal = () => {
       setCloudsVisible(true);
-      contentTimer = window.setTimeout(() => setContentReady(true), 500);
+    };
+
+    const revealAfterLayoutSettles = () => {
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        reveal();
+        return;
+      }
+
+      // Mobile/tablet pages first resolve the responsive composition. Wait two
+      // frames so the temporary desktop snapshot cannot reveal its background
+      // before it is replaced by the final layout.
+      firstFrame = window.requestAnimationFrame(() => {
+        secondFrame = window.requestAnimationFrame(reveal);
+      });
     };
 
     if (document.readyState === "complete") {
-      window.requestAnimationFrame(reveal);
+      revealAfterLayoutSettles();
     } else {
-      window.addEventListener("load", reveal, { once: true });
+      window.addEventListener("load", revealAfterLayoutSettles, { once: true });
     }
 
     return () => {
-      window.removeEventListener("load", reveal);
-      if (contentTimer !== undefined) window.clearTimeout(contentTimer);
+      window.removeEventListener("load", revealAfterLayoutSettles);
+      if (firstFrame !== undefined) window.cancelAnimationFrame(firstFrame);
+      if (secondFrame !== undefined) window.cancelAnimationFrame(secondFrame);
     };
   }, []);
 
   return (
     <div
-      className={`theme-canvas relative isolate min-h-screen font-sans text-[var(--ink)] ${contentReady ? "is-content-ready" : ""}`}
+      className="theme-canvas is-content-ready relative isolate min-h-screen font-sans text-[var(--ink)]"
     >
       <InkBackground
         colors={INK_COLORS}

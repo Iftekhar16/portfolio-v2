@@ -15,7 +15,7 @@ const sectionClass =
   "relative flex min-h-[calc(100svh-4rem)] items-center px-6 py-24 sm:px-10 sm:py-28";
 
 export const MobileHomeView = () => {
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(true);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
