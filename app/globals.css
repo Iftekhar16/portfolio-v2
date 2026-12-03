@@ -151,26 +151,24 @@ body,
   isolation: isolate;
 }
 
+/* Keep the fixed visual layer sized to Chrome's largest viewport. The dynamic
+   viewport can temporarily shrink while its browser controls are visible and
+   expose the bottom edge during the hide/show transition. */
+@supports (height: 100lvh) {
+  .ink-background {
+    height: 100lvh;
+  }
+}
+
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
   .ink-background {
-    height: calc(100dvh + env(safe-area-inset-bottom));
+    height: calc(100lvh + env(safe-area-inset-bottom));
   }
 
   .ink-fluid-canvas,
   .ink-soft-focus,
   .ink-background > .ink-grain {
     height: calc(100% + env(safe-area-inset-bottom));
-  }
-}
-
-@media (max-width: 767px) {
-  .theme-canvas {
-    min-height: calc(100svh + 2rem);
-    padding-bottom: 2rem;
-  }
-
-  .ink-background {
-    height: calc(100svh + 2rem);
   }
 }
 
