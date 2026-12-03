@@ -53,6 +53,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         } as React.CSSProperties
       }
     >
+      <head>
+        <link rel="preload" as="image" href="/textures/grain.png" />
+      </head>
       <body className="bg-[var(--bg)]">
         <ScrollToTop />
         <div className="min-h-screen w-full">{children}</div>

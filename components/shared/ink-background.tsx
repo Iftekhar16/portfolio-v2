@@ -22,6 +22,8 @@ const DEFAULT_COLORS: [string, string] = [
   portfolioTheme.inkColor2,
 ];
 
+const GRAIN_SRC = "/textures/grain.png";
+
 export const notifyInkScroll = () => {
   window.dispatchEvent(new Event("portfolio:scroll"));
 };
@@ -235,6 +237,25 @@ export const InkBackground = ({
 }: InkBackgroundProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [hasRendered, setHasRendered] = useState(false);
+  const [grainLoaded, setGrainLoaded] = useState(false);
+
+  // Preload and decode the grain texture so the fade-in always plays on a
+  // ready image instead of popping in at full opacity on slow connections.
+  useEffect(() => {
+    let cancelled = false;
+    const img = new Image();
+
+    const markLoaded = () => {
+      if (!cancelled) setGrainLoaded(true);
+    };
+
+    img.src = GRAIN_SRC;
+    img.decode().then(markLoaded).catch(markLoaded);
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -416,7 +437,7 @@ export const InkBackground = ({
     >
       <canvas ref={canvasRef} className="ink-fluid-canvas" />
       <div className="ink-soft-focus" />
-      {revealed && hasRendered && <div className="ink-grain" />}
+      {revealed && hasRendered && grainLoaded && <div className="ink-grain" />}
     </div>
   );
 };

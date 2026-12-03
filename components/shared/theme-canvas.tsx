@@ -49,17 +49,13 @@ export const ThemeCanvas = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   return (
-    <div
-      className="theme-canvas is-content-ready relative isolate min-h-screen font-sans text-[var(--ink)]"
-    >
+    <div className="theme-canvas is-content-ready relative isolate min-h-screen font-sans text-[var(--ink)]">
       <InkBackground
         colors={INK_COLORS}
         background={portfolioTheme.surface}
         revealed={cloudsVisible}
         scrollBoost={5}
-        // count={20}
         scrollBoostDuration={1000}
-        // intensity="subtle"
         intensity="strong"
         speed={2}
       />

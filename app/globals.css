@@ -172,16 +172,6 @@ body,
   }
 }
 
-@media (max-width: 1023px) {
-  .ink-background > .ink-grain {
-    display: none;
-  }
-
-  .ink-background.is-revealed > .ink-grain {
-    display: block;
-  }
-}
-
 .ink-soft-focus,
 .ink-background > .ink-grain {
   position: absolute;
@@ -223,7 +213,7 @@ body,
 }
 
 .ink-background.is-revealed > .ink-grain {
-  animation: grain-reveal 800ms ease 0.1s forwards;
+  animation: grain-reveal 800ms ease 0.1s both;
 }
 
 @keyframes grain-reveal {
@@ -242,6 +232,8 @@ body,
   }
 }
 
+/* Mobile: lighter effects only. The grain keeps the base reveal animation
+   (no animation/opacity overrides here), so it fades in instead of popping. */
 @media (max-width: 767px) {
   .ink-soft-focus {
     backdrop-filter: none;
@@ -251,11 +243,35 @@ body,
   .ink-background > .ink-grain {
     filter: none;
     background-size: 512px 512px;
-    animation: none;
   }
+}
 
-  .ink-background.is-revealed > .ink-grain {
-    animation: none;
-    opacity: var(--grain-opacity, 0.22);
+/* Header grain: only needed where the header has a solid background (< lg) */
+@media (max-width: 1023px) {
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("/textures/grain.png");
+    background-size: var(--grain-size, 512px) var(--grain-size, 512px);
+    background-repeat: repeat;
+    mix-blend-mode: multiply;
+    opacity: 0;
+    animation: grain-reveal 800ms ease 0.1s both;
+  }
+}
+
+/* Match the page grain on phones (no contrast filter) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .site-header::before {
+    filter: contrast(1.35) brightness(1.5);
+  }
+}
+
+@media (max-width: 767px) {
+  .site-header::before {
+    background-size: 512px 512px;
   }
 }

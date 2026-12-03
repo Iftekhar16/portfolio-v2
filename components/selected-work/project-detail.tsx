@@ -51,7 +51,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
             delay: 0.18 + index * 0.05,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="rounded-full border border-[var(--deep)]/30 bg-black/10 px-3 py-1.5 text-[9px] uppercase tracking-[.1em] text-[var(--deep)]"
+          className="rounded-full border border-[var(--deep)]/30 bg-[var(--bg)]/50 px-3 py-1.5 text-[9px] uppercase tracking-[.1em] text-[var(--deep)]"
         >
           {tag}
         </motion.span>
