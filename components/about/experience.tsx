@@ -60,7 +60,7 @@ export const Experience = () => (
         >
           <div className="relative w-8 shrink-0 self-stretch">
             <div
-              className={`w-[1px] bg-[var(--ink)] ${
+              className={`w-[1px] bg-[var(--ink)]/50 ${
                 index === experience.length - 1
                   ? "h-[calc(100%-1.75rem)]"
                   : "h-full"
