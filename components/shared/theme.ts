@@ -1,17 +1,3 @@
-// rainy clouds
-// export const portfolioTheme = {
-//   surface: "#95a8b7",
-//   primary: "#5e6f7b",
-//   ink: "#ffffff",
-//   deep: "#e7eef3",
-//   inkColor1: "#243642",
-//   inkColor2: "#718493",
-//   glow: "#243642",
-//   grainOpacity: "0.16",
-//   grainSize: "512px",
-//   overlayBlur: "15px",
-// } as const;
-
 // midnight
 export const portfolioTheme = {
   surface: "#202735",
@@ -25,6 +11,20 @@ export const portfolioTheme = {
   grainSize: "512px",
   overlayBlur: "15px",
 } as const;
+
+// rainy clouds
+// export const portfolioTheme = {
+//   surface: "#95a8b7",
+//   primary: "#5e6f7b",
+//   ink: "#ffffff",
+//   deep: "#e7eef3",
+//   inkColor1: "#243642",
+//   inkColor2: "#718493",
+//   glow: "#243642",
+//   grainOpacity: "0.16",
+//   grainSize: "512px",
+//   overlayBlur: "15px",
+// } as const;
 
 // pink default theme
 // export const portfolioTheme = {

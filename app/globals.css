@@ -11,7 +11,7 @@
 }
 
 ::selection {
-  background-color: var(--ink-color-1);
+  background-color: var(--primary);
   /* background-color: #243642; */
   color: var(--ink);
 }
@@ -237,5 +237,18 @@ body,
 @media (prefers-reduced-motion: reduce) {
   .ink-fluid-canvas {
     transition-duration: 1ms;
+  }
+}
+
+@media (max-width: 767px) {
+  .ink-soft-focus {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .ink-grain {
+    filter: none;
+    background-size: 512px 512px;
+    opacity: var(--grain-opacity, 0.22);
   }
 }
