@@ -68,12 +68,12 @@ export const AboutView = () => {
   return (
     <ThemeCanvas>
       <Header />
-      <nav className="fixed right-[6vw] top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 2xl:flex">
+      <nav className="fixed right-[6vw] top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end 2xl:flex">
         {labels.map((label, index) => (
           <button
             key={label}
             onClick={() => goTo(index)}
-            className={`group relative flex items-center gap-0 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--ink)] ${
+            className={`group p-1.5 relative flex items-center gap-0 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--deep)] ${
               active === index
                 ? "text-[11px] font-semibold text-[var(--deep)]"
                 : "text-[9px] font-normal text-[var(--deep)]"

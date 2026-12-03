@@ -14,13 +14,13 @@ export const StackSection = () => (
       TOOLS I USE
     </h2>
 
-    <div className="space-y-3">
+    <div className="space-y-2">
       {skillGroups.map((group, groupIndex) => (
         <div
           key={group.name}
           className="grid gap-3 border-x-0 border-t-0 py-0 sm:grid-cols-[190px_1fr] sm:items-center"
         >
-          <h3 className="mb-4 text-lg uppercase tracking-[.12em] text-[var(--deep)]">
+          <h3 className="mb-4 text-lg uppercase tracking-[.12em] text-[var(--ink)]">
             {group.name}
           </h3>
 

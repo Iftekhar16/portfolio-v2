@@ -4,7 +4,7 @@ import { ScrollToTop } from "../components/shared/scroll-to-top";
 import { portfolioTheme } from "../components/shared/theme";
 
 export const metadata: Metadata = {
-  title: "Iftekhar • Portfolio",
+  title: "Iftekhar Hossain • Software Engineer",
   description: "Software Engineer | Next.js | React | Express.js | TypeScript",
   icons: {
     icon: [

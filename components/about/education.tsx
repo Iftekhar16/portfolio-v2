@@ -42,12 +42,12 @@ export const Education = () => (
             index > 0 ? "border-t border-[var(--ink)]/50" : ""
           }`}
         >
-          <span className="text-xs text-[var(--deep)]">0{index + 1}</span>
+          <span className="text-xs mt-1 text-[var(--deep)]">0{index + 1}</span>
           <div>
             <p className="text-lg font-semibold text-[var(--ink)]">{degree}</p>
             <p className="text-sm text-[var(--deep)]">{school}</p>
           </div>
-          <span className="text-xs uppercase tracking-[.12em] text-[var(--deep)] sm:text-right">
+          <span className="text-xs uppercase tracking-[.12em] my-auto text-[var(--deep)] sm:text-right">
             {years}
           </span>
         </motion.div>

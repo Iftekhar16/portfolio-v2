@@ -214,12 +214,24 @@ body,
 }
 
 .ink-grain {
-  opacity: var(--grain-opacity, 0.22);
+  opacity: 0;
   background-image: url("/textures/grain.png");
   background-size: var(--grain-size, 512px) var(--grain-size, 512px);
   background-repeat: repeat;
   mix-blend-mode: multiply;
-  filter: contrast(1.35) brightness(1.08);
+  filter: contrast(1.35) brightness(1.5);
+
+  animation: grain-reveal 800ms ease 0.1s forwards;
+}
+
+@keyframes grain-reveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: var(--grain-opacity, 0.22);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
