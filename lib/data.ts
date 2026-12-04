@@ -13,6 +13,12 @@ export type Project = {
   accent: string;
   status?: string;
   url?: string;
+  press?: Press[];
+};
+
+export type Press = {
+  name: string;
+  image: string;
 };
 
 export const projects: Project[] = [
@@ -35,6 +41,40 @@ export const projects: Project[] = [
     ],
     accent: "#c76c64",
     url: "https://exambinary.com/",
+    press: [
+      {
+        name: "The Daily Campus",
+        image: "/press/the-daily-campus.png",
+      },
+      {
+        name: "The Business Standard",
+        image: "/press/the-business-standard.png",
+      },
+      {
+        name: "Janakantha",
+        image: "/press/janakantha.png",
+      },
+      {
+        name: "Channel 24",
+        image: "/press/channel24.png",
+      },
+      {
+        name: "Barta Xpress 24",
+        image: "/press/bartaXpress24.png",
+      },
+      {
+        name: "Kaler Kantho",
+        image: "/press/kaler-kantho.png",
+      },
+      {
+        name: "Prothom Alo",
+        image: "/press/prothom-alo.png",
+      },
+      {
+        name: "Shomokal",
+        image: "/press/shomokal.png",
+      },
+    ],
   },
   {
     slug: "pawslyf",

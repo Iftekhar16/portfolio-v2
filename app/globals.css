@@ -90,6 +90,26 @@ h4,
   display: none;
 }
 
+.press-marquee-track {
+  display: flex;
+  flex-flow: row nowrap;
+  width: max-content;
+  min-width: max-content;
+  /* Lower values make the press logos move faster. */
+  --press-marquee-duration: 18s;
+  animation: press-marquee var(--press-marquee-duration) linear infinite;
+  will-change: transform;
+}
+
+@keyframes press-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* @media (pointer: fine) {
   body,
   a,

@@ -1,6 +1,11 @@
 import { motion } from "framer-motion";
 import type { Project } from "../../lib/data";
 import { Archive } from "lucide-react";
+import { PressMarquee } from "../shared/press-marquee";
+
+const STAGGER = 0.2;
+const DURATION = 0.65;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const ProjectDetail = ({ project }: { project: Project }) => (
   <motion.section
@@ -8,26 +13,36 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
     initial={{ opacity: 0, y: 24 }}
     animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, y: -24 }}
-    transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
+    transition={{ duration: DURATION, ease: EASE }}
     className="w-full max-w-4xl"
   >
     <motion.p
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: DURATION,
+        delay: 0,
+        ease: EASE,
+      }}
       className="mb-4 text-[10px] uppercase tracking-[.2em] text-[var(--deep)]"
     >
-      {project.number} / 04 {project.type}
+      {project.type}
     </motion.p>
+
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.78, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: DURATION,
+        delay: STAGGER,
+        ease: EASE,
+      }}
       className="relative w-fit"
     >
       <p className="text-7xl font-black tracking-[-.1em] text-[var(--ink)] sm:text-9xl">
         {project.name}
       </p>
+
       {project.isArchived && (
         <p className="absolute flex items-center gap-1 -top-2 -right-20 text-[10px] font-medium bg-[var(--deep)] text-[var(--primary)] rounded-full px-3 py-2">
           <Archive size={15} strokeWidth={2.5} />
@@ -35,10 +50,15 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
         </p>
       )}
     </motion.div>
+
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: DURATION,
+        delay: STAGGER * 2,
+        ease: EASE,
+      }}
       className="mb-8 flex flex-wrap gap-1"
     >
       {project.stack.map((tag, index) => (
@@ -47,9 +67,9 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: 0.6,
-            delay: 0.18 + index * 0.05,
-            ease: [0.22, 1, 0.36, 1],
+            duration: DURATION,
+            delay: STAGGER * 2 + index * 0.04,
+            ease: EASE,
           }}
           className="rounded-full border border-[var(--deep)]/30 bg-[var(--bg)]/50 px-3 py-1.5 text-[9px] uppercase tracking-[.1em] text-[var(--deep)]"
         >
@@ -57,23 +77,34 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
         </motion.span>
       ))}
     </motion.div>
+
     <motion.p
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.76, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: DURATION,
+        delay: STAGGER * 3,
+        ease: EASE,
+      }}
       className="mb-8 max-w-2xl text-xl leading-tight text-[var(--ink)]"
     >
       {project.description}
     </motion.p>
+
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.76, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: DURATION,
+        delay: STAGGER * 4,
+        ease: EASE,
+      }}
       className="mb-7 max-w-2xl"
     >
       <p className="mb-2 text-sm font-semibold text-[var(--deep)]">
         Key highlights
       </p>
+
       <ul className="space-y-2">
         {project.highlights.map((highlight, index) => (
           <motion.li
@@ -81,9 +112,9 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.65,
-              delay: 0.5 + index * 0.1,
-              ease: [0.22, 1, 0.36, 1],
+              duration: DURATION,
+              delay: STAGGER * 4 + index * 0.08,
+              ease: EASE,
             }}
             className="flex items-center gap-3 text-sm leading-relaxed text-[var(--ink)]"
           >
@@ -96,11 +127,16 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
         ))}
       </ul>
     </motion.div>
+
     {/* Project details are intentionally hidden from the selected projects view. */}
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 0.94, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: DURATION,
+        delay: STAGGER * 5,
+        ease: EASE,
+      }}
     >
       {project.url ? (
         <motion.a
@@ -109,7 +145,11 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
           rel="noopener noreferrer"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.98, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            duration: DURATION,
+            delay: STAGGER * 5,
+            ease: EASE,
+          }}
           className="group inline-flex items-center gap-2 border-b border-[var(--ink)] pb-2 text-[10px] uppercase tracking-[.18em] text-[var(--deep)]"
         >
           View project
@@ -121,12 +161,20 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.98, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            duration: DURATION,
+            delay: STAGGER * 5,
+            ease: EASE,
+          }}
           className="max-w-2xl text-sm leading-relaxed text-[var(--deep)]/70"
         >
           {project.status}
         </motion.p>
       )}
     </motion.div>
+
+    {project.press && (
+      <PressMarquee items={project.press} delay={STAGGER * 6} />
+    )}
   </motion.section>
 );

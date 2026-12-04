@@ -362,9 +362,10 @@ export const InkBackground = ({
     let elapsed = 0;
     let hasPainted = false;
 
-    const animationDuration = 2.5;
+    const animationDuration = 3;
     // const easing = cubicBezier(0.274, 0.626, 0, 0.971);
-    const easing = cubicBezier(0.274, 0.626, 0, 0.971);
+    // const easing = cubicBezier(0.274, 0.626, 0, 0.971);
+    const easing = cubicBezier(0.16, 1, 0.3, 1);
 
     const draw = (now: number) => {
       if (isMobile && now - lastRender < 1000 / 45) {
