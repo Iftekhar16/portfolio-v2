@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 
   title: "Iftekhar Hossain • Software Engineer",
   description:
-    "Software Engineer specializing in Next.js, React, Express.js, and TypeScript.",
+    "Software Engineer specializing in Next.js, React, Express.js, and TypeScript",
 
   openGraph: {
     title: "Iftekhar Hossain • Software Engineer",
     description:
-      "Building modern web applications and expressive user interfaces.",
+      "Software Engineer specializing in Next.js, React, Express.js, and TypeScript",
     siteName: "Iftekhar Hossain • Portfolio",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.webp",
         width: 1200,
         height: 630,
         alt: "Iftekhar Hossain • Software Engineer",
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Iftekhar Hossain • Software Engineer",
     description:
-      "Building modern web applications and expressive user interfaces.",
-    images: ["/og-image.png"],
+      "Software Engineer specializing in Next.js, React, Express.js, and TypeScript",
+    images: ["/og-image.webp"],
   },
 
   icons: {
