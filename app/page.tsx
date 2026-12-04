@@ -15,7 +15,7 @@ import { useDesktopLayout } from "../components/shared/use-desktop-layout";
 import { notifyInkScroll } from "../components/shared/ink-background";
 
 const sections = [
-  "introduction",
+  "intro",
   "overview",
   "stack",
   "projects",
