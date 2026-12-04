@@ -11,8 +11,36 @@ const bebasNeue = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-iftekhar.vercel.app"),
+
   title: "Iftekhar Hossain • Software Engineer",
-  description: "Software Engineer | Next.js | React | Express.js | TypeScript",
+  description:
+    "Software Engineer specializing in Next.js, React, Express.js, and TypeScript.",
+
+  openGraph: {
+    title: "Iftekhar Hossain • Software Engineer",
+    description:
+      "Building modern web applications and expressive user interfaces.",
+    siteName: "Iftekhar Hossain • Portfolio",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Iftekhar Hossain • Software Engineer",
+      },
+    ],
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Iftekhar Hossain • Software Engineer",
+    description:
+      "Building modern web applications and expressive user interfaces.",
+    images: ["/og-image.png"],
+  },
+
   icons: {
     icon: [
       {
