@@ -96,7 +96,7 @@ h4,
   width: max-content;
   min-width: max-content;
   /* Lower values make the press logos move faster. */
-  --press-marquee-duration: 18s;
+  --press-marquee-duration: 5s;
   animation: press-marquee var(--press-marquee-duration) linear infinite;
   will-change: transform;
 }
