@@ -24,7 +24,7 @@ export const AboutIntro = () => (
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.66, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-      className="max-w-xl text-xl leading-tight text-[var(--ink)]"
+      className="max-w-xl text-xl font-light leading-tight text-[var(--ink)]"
     >
       I like making complex things feel simple, <br /> one step at a time
     </motion.p>

@@ -248,4 +248,11 @@ export const showcase = [
     subtitle:
       "Minimalist note-taking interface study emphasizing clean typography and tactile visual accents",
   },
+  {
+    title: "Escape",
+    image: "/images/showcase/Escape-dusk.jpg",
+    href: "https://www.behance.net/gallery/188469437/Escape-3D-Resort-Render",
+    subtitle:
+      "3D architectural resort render exploring atmospheric dusk-to-night lighting, poolside ambiance, and tropical environment",
+  },
 ];

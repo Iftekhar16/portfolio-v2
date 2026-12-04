@@ -10,7 +10,7 @@ import { Experience } from "./experience";
 import { AboutIntro } from "./about-intro";
 import { notifyInkScroll } from "../shared/ink-background";
 
-const labels = ["about", "experience", "education", "contact"];
+const labels = ["intro", "experience", "education", "contact"];
 
 export const AboutView = () => {
   const [active, setActive] = useState(0);
@@ -75,7 +75,7 @@ export const AboutView = () => {
             onClick={() => goTo(index)}
             className={`group p-1.5 relative flex items-center gap-0 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--deep)] ${
               active === index
-                ? "text-[11px] font-semibold text-[var(--deep)]"
+                ? "text-[9px] font-normal text-[var(--deep)]"
                 : "text-[9px] font-normal text-[var(--deep)]"
             }`}
           >
@@ -89,7 +89,7 @@ export const AboutView = () => {
           </button>
         ))}
       </nav>
-      <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24 sm:px-[6vw]">
+      <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-20 sm:px-[6vw]">
         <AnimatePresence mode="wait">
           <motion.section
             key={active}

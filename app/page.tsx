@@ -15,10 +15,10 @@ import { useDesktopLayout } from "../components/shared/use-desktop-layout";
 import { notifyInkScroll } from "../components/shared/ink-background";
 
 const sections = [
-  "home",
+  "introduction",
   "overview",
   "stack",
-  "selected projects",
+  "projects",
   "showcase",
   "contact",
 ];
@@ -96,7 +96,7 @@ const HomeView = () => {
             // className={`flex gap-2 uppercase tracking-[.16em] transition-[font-size,font-weight,color] duration-200 ease-out ${active === index ? "text-[12px] font-semibold text-[var(--deep)]" : "text-[9px] font-normal text-[var(--deep)]"}`}
             className={`group p-1.5 relative flex items-center gap-0 uppercase tracking-[.16em] transition-all duration-200 ease-out hover:-translate-x-2 hover:text-[var(--deep)] ${
               active === index
-                ? "text-[11px] font-semibold text-[var(--deep)]"
+                ? "text-[9px] font-normal text-[var(--deep)]"
                 : "text-[9px] font-normal text-[var(--deep)]"
             }`}
           >

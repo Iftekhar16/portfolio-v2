@@ -64,7 +64,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      className={bebasNeue.variable}
+      className={`lg:overflow-hidden ${bebasNeue.variable}`}
       lang="en"
       style={
         {
