@@ -3,7 +3,7 @@ import type { Project } from "../../lib/data";
 import { Archive } from "lucide-react";
 import { PressMarquee } from "../shared/press-marquee";
 
-const STAGGER = 0.2;
+const STAGGER = 0.18;
 const DURATION = 0.65;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -86,7 +86,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
         delay: STAGGER * 3,
         ease: EASE,
       }}
-      className="mb-8 max-w-2xl text-xl leading-tight text-[var(--ink)]"
+      className="mb-8 max-w-2xl text-lg font-light leading-tight text-[var(--ink)]"
     >
       {project.description}
     </motion.p>
@@ -116,11 +116,11 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
               delay: STAGGER * 4 + index * 0.08,
               ease: EASE,
             }}
-            className="flex items-center gap-3 text-sm leading-relaxed text-[var(--ink)]"
+            className="flex gap-3 font-light leading-relaxed text-[var(--ink)]"
           >
             <span
               aria-hidden="true"
-              className="size-1.5 shrink-0 rotate-45 bg-[var(--deep)]"
+              className="size-1.5 mt-2.5 shrink-0 rotate-45 bg-[var(--deep)]"
             />
             <span>{highlight}</span>
           </motion.li>
@@ -152,7 +152,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
           }}
           className="group inline-flex items-center gap-2 border-b border-[var(--ink)] pb-2 text-[10px] uppercase tracking-[.18em] text-[var(--deep)]"
         >
-          View project
+          <span className="mt-1">View project</span>
           <span className="transition-transform text-lg duration-300 group-hover:translate-x-1">
             ↗
           </span>

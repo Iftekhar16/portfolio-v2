@@ -21,6 +21,8 @@ export const LenisScroll = () => {
       wheelMultiplier: 0.8,
       prevent: (node) => Boolean(node.closest("[data-lenis-prevent]")),
     });
+    // Reset Lenis's internal position when this route creates a new instance.
+    lenis.scrollTo(0, { immediate: true });
     let frame = 0;
 
     const raf = (time: number) => {

@@ -19,13 +19,23 @@ export const ScrollToTop = () => {
 
   useEffect(() => {
     window.history.scrollRestoration = "manual";
+  }, []);
 
+  useEffect(() => {
+    // Next handles the route transition first, so keep the reset scheduled for
+    // the next couple of frames as well. This prevents the browser or router
+    // from putting the previous page's scroll position back after this effect.
     resetScrollPosition();
-    const frame = window.requestAnimationFrame(resetScrollPosition);
-    const timeout = window.setTimeout(resetScrollPosition, 0);
+    let secondFrame = 0;
+    const frame = window.requestAnimationFrame(() => {
+      resetScrollPosition();
+      secondFrame = window.requestAnimationFrame(resetScrollPosition);
+    });
+    const timeout = window.setTimeout(resetScrollPosition, 100);
 
     return () => {
       window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(secondFrame);
       window.clearTimeout(timeout);
     };
   }, [pathname]);
