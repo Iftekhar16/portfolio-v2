@@ -30,6 +30,11 @@ export const AboutView = () => {
   );
 
   useEffect(() => {
+    let sectionTimer: number | undefined;
+    if (window.location.search.includes("section=experience")) {
+      sectionTimer = window.setTimeout(() => setActive(1), 0);
+    }
+
     const wheel = (event: WheelEvent) => {
       event.preventDefault();
       if (Math.abs(event.deltaY) > 8)
@@ -58,6 +63,7 @@ export const AboutView = () => {
     window.addEventListener("touchend", end, { passive: true });
     window.addEventListener("keydown", key);
     return () => {
+      if (sectionTimer) window.clearTimeout(sectionTimer);
       window.removeEventListener("wheel", wheel);
       window.removeEventListener("touchstart", begin);
       window.removeEventListener("touchend", end);

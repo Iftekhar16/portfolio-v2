@@ -23,7 +23,7 @@ export const SelectedProjects = () => (
       </div>
       <Link
         href="/selected-projects?project=0"
-        className="hidden text-[10px] uppercase tracking-[.18em] text-[var(--deep)] underline-offset-4 underline hover:no-underline sm:block"
+        className="hidden mb-3 text-[10px] uppercase tracking-[.18em] text-[var(--deep)] underline-offset-4 underline hover:no-underline sm:block"
       >
         View all
       </Link>

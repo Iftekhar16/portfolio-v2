@@ -13,11 +13,13 @@ import { ThemeCanvas } from "../components/shared/theme-canvas";
 import { MobileHomeView } from "../components/mobile/mobile-home-view";
 import { useDesktopLayout } from "../components/shared/use-desktop-layout";
 import { notifyInkScroll } from "../components/shared/ink-background";
+import { ExperienceSnapshot } from "../components/home/experience-snapshot";
 
 const sections = [
   "intro",
   "overview",
   "stack",
+  "experience",
   "projects",
   "showcase",
   "contact",
@@ -123,9 +125,10 @@ const HomeView = () => {
             {active === 0 && <Hero ready={ready} />}
             {active === 1 && <Overview />}
             {active === 2 && <ToolsSection />}
-            {active === 3 && <SelectedProjects />}
-            {active === 4 && <DesignShowcase />}
-            {active === 5 && <Contact />}
+            {active === 3 && <ExperienceSnapshot />}
+            {active === 4 && <SelectedProjects />}
+            {active === 5 && <DesignShowcase />}
+            {active === 6 && <Contact />}
           </motion.section>
         </AnimatePresence>
       </main>

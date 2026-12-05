@@ -10,6 +10,7 @@ import { Overview } from "../home/overview";
 import { Header } from "../shared/header";
 import { ThemeCanvas } from "../shared/theme-canvas";
 import { LenisScroll } from "../shared/lenis-scroll";
+import { ExperienceSnapshot } from "../home/experience-snapshot";
 
 const sectionClass =
   "relative flex min-h-[calc(100svh-4rem)] items-center px-6 py-24 sm:px-10 sm:py-28";
@@ -45,6 +46,9 @@ export const MobileHomeView = () => {
         </section>
         <section className={sectionClass}>
           <ToolsSection />
+        </section>
+        <section className={sectionClass}>
+          <ExperienceSnapshot />
         </section>
         <section className={sectionClass}>
           <SelectedProjects />
