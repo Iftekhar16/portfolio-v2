@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { projects } from "../../lib/data";
+import { AnimatedLink } from "../shared/animated-link";
 
 export const SelectedProjects = () => (
   <div>
@@ -21,12 +22,14 @@ export const SelectedProjects = () => (
           SELECTED PROJECTS
         </h2>
       </div>
-      <Link
-        href="/selected-projects?project=0"
-        className="hidden mb-3 text-[10px] uppercase tracking-[.18em] text-[var(--deep)] underline-offset-4 underline hover:no-underline sm:block"
-      >
-        View all
-      </Link>
+      <div className="hidden sm:block">
+        <AnimatedLink
+          href="/selected-projects?project=0"
+          className="hidden mb-3 text-[10px] uppercase tracking-[.18em] text-[var(--deep)] sm:block"
+        >
+          View all
+        </AnimatedLink>
+      </div>
     </motion.div>
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {projects.map((project, index) => (
@@ -81,5 +84,11 @@ export const SelectedProjects = () => (
         </Link>
       ))}
     </div>
+    <AnimatedLink
+      href="/selected-projects?project=0"
+      className="group mt-10 flex w-fit items-center gap-3 text-[10px] uppercase tracking-[.18em] text-[var(--deep)] sm:hidden"
+    >
+      Explore all projects
+    </AnimatedLink>
   </div>
 );

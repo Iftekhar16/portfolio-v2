@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { CopyEmailButton } from "../shared/copy-email-button";
 import { SocialLinks } from "../shared/social-links";
+import { AnimatedLink } from "../shared/animated-link";
 
 export const Contact = () => (
   <div className="max-w-4xl">
@@ -39,8 +40,18 @@ export const Contact = () => (
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.55, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col md:flex-row md:items-center gap-3 md:gap-40"
     >
       <CopyEmailButton />
+      <AnimatedLink
+        href="https://drive.google.com/file/d/1XyWdIysAzKZrBJovNytz8t1QAnir18c4/view?usp=sharing"
+        target="_blank"
+        rel="noreferrer"
+        showArrow
+        className="group flex w-fit items-center gap-3 text-[10px] uppercase tracking-[.18em] text-[var(--deep)]"
+      >
+        View Resume
+      </AnimatedLink>
     </motion.div>
     <SocialLinks />
   </div>

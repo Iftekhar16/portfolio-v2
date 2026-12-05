@@ -148,7 +148,7 @@ export const MobileProjectDetail = ({ project }: { project: Project }) => (
         }}
         className="inline-flex items-center gap-4 border-b border-[var(--ink)] pb-3 text-[10px] uppercase tracking-[.18em] text-[var(--deep)]"
       >
-        View project <span className="text-lg">→</span>
+        View project <span className="text-lg">↗</span>
       </motion.a>
     ) : (
       <motion.p

@@ -35,9 +35,9 @@ export const Hero = ({ ready }: { ready: boolean }) => (
       initial={{ opacity: 0, y: 10 }}
       animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
       transition={{ delay: 0.2, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="mt-5 ml-.05 flex max-w-2xl flex-col justify-between gap-2 uppercase tracking-[.14em] text-[var(--deep)] sm:flex-row sm:items-center"
+      className="mt-5 ml-.05 flex max-w-2xl flex-col justify-between gap-2 uppercase tracking-[.14em] text-[var(--deep)] lg:flex-row lg:items-center"
     >
-      <span className="tracking-[.01em] text-lg font-medium">
+      <span className="tracking-[.01em] text-lg font-light">
         Software engineer
       </span>
       <span className="uppercase tracking-[.1em] text-[10px]">

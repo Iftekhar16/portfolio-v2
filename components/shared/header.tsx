@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatedLink } from "./animated-link";
 import { resetScrollPosition } from "./scroll-to-top";
 
 export const Header = () => {
+  const pathname = usePathname();
   const handleNavigation = () => {
     resetScrollPosition();
     window.requestAnimationFrame(resetScrollPosition);
@@ -20,13 +24,25 @@ export const Header = () => {
       </Link>
 
       <nav className="relative z-50 flex items-center gap-4 sm:gap-7">
-        <AnimatedLink href="/" onClick={handleNavigation}>
+        <AnimatedLink
+          href="/"
+          onClick={handleNavigation}
+          active={pathname === "/"}
+        >
           Home
         </AnimatedLink>
-        <AnimatedLink href="/selected-projects" onClick={handleNavigation}>
+        <AnimatedLink
+          href="/selected-projects"
+          onClick={handleNavigation}
+          active={pathname === "/selected-projects"}
+        >
           Selected Projects
         </AnimatedLink>
-        <AnimatedLink href="/about" onClick={handleNavigation}>
+        <AnimatedLink
+          href="/about"
+          onClick={handleNavigation}
+          active={pathname === "/about"}
+        >
           About
         </AnimatedLink>
       </nav>

@@ -2,10 +2,12 @@ import { motion } from "framer-motion";
 import type { Project } from "../../lib/data";
 import { Archive } from "lucide-react";
 import { PressMarquee } from "../shared/press-marquee";
+import { AnimatedLink } from "../shared/animated-link";
 
 const STAGGER = 0.18;
 const DURATION = 0.65;
 const EASE = [0.22, 1, 0.36, 1] as const;
+const MotionAnimatedLink = motion.create(AnimatedLink);
 
 export const ProjectDetail = ({ project }: { project: Project }) => (
   <motion.section
@@ -139,7 +141,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
       }}
     >
       {project.url ? (
-        <motion.a
+        <MotionAnimatedLink
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
@@ -150,13 +152,11 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
             delay: STAGGER * 5,
             ease: EASE,
           }}
-          className="group inline-flex items-center gap-2 border-b border-[var(--ink)] pb-2 text-[10px] uppercase tracking-[.18em] text-[var(--deep)]"
+          showArrow
+          className="text-[10px] uppercase tracking-[.18em] text-[var(--deep)]"
         >
-          <span className="mt-1">View project</span>
-          <span className="transition-transform text-lg duration-300 group-hover:translate-x-1">
-            ↗
-          </span>
-        </motion.a>
+          <span>View project</span>
+        </MotionAnimatedLink>
       ) : (
         <motion.p
           initial={{ opacity: 0, y: 8 }}

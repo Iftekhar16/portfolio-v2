@@ -105,7 +105,7 @@ export const Experience = () => (
                 {item.company}
               </p>
 
-              <p className="max-w-2xl text-sm leading-relaxed text-[var(--ink)]">
+              <p className="max-w-2xl text-sm font-light leading-relaxed text-[var(--ink)]">
                 {item.description}
               </p>
             </div>

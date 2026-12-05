@@ -125,15 +125,15 @@ export const DesignShowcase = () => (
             ].join(" ")}
           >
             {/* Image */}
-            <div className="relative h-[30rem] w-full overflow-hidden rounded-xl bg-[var(--deep)] sm:h-[26rem] lg:h-[31rem]">
+            <div className="relative h-[30rem] w-full overflow-hidden rounded-xl bg-[var(--ink-color-1)] sm:h-[26rem] lg:h-[25rem] xl:h-[30rem]">
               <Image
                 src={item.image}
                 alt=""
-                width={1000}
-                height={1000}
-                sizes="(max-width: 639px) 13rem, (max-width: 1023px) 33vw, 25vw"
+                width={1800}
+                height={1800}
+                // sizes="(max-width: 639px) 13rem, (max-width: 1023px) 33vw, 25vw"
                 className={[
-                  "block h-full w-full object-cover",
+                  "block h-full w-full object-cover aspect-[4/3]",
                   imageColorTransition,
                   isInitial ? imageColorTransitionInitial : "",
                 ].join(" ")}

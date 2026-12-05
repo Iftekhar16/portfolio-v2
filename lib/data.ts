@@ -222,7 +222,7 @@ export const showcase = [
   },
   {
     title: "Comfy",
-    image: "/images/showcase/Comfy.jpg",
+    image: "/images/showcase/Comfy-wide.jpg",
     href: "https://www.behance.net/gallery/192180917/Comfy",
     subtitle:
       "Furniture e-commerce app UI design exploring warm visual tones and seamless shopping interactions",
@@ -236,14 +236,14 @@ export const showcase = [
   },
   {
     title: "PageTurner",
-    image: "/images/showcase/PageTurner.jpg",
+    image: "/images/showcase/PageTurner-wide.jpg",
     href: "https://www.behance.net/gallery/195091559/PageTurner",
     subtitle:
       "Book ordering mobile UI concept featuring clear visual hierarchy and effortless discovery flows",
   },
   {
     title: "note-nott",
-    image: "/images/showcase/note-nott.jpg",
+    image: "/images/showcase/note-nott-wide.jpg",
     href: "https://www.behance.net/gallery/188339203/note-nott",
     subtitle:
       "Minimalist note-taking interface study emphasizing clean typography and tactile visual accents",

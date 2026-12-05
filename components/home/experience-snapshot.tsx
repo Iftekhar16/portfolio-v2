@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { experience } from "../../lib/data";
 import { getDuration } from "../../lib/hooks/getDuration";
+import { AnimatedLink } from "../shared/animated-link";
 
 export const ExperienceSnapshot = () => (
   <div className="w-full">
@@ -33,12 +34,14 @@ export const ExperienceSnapshot = () => (
         </h2>
       </div>
 
-      <Link
-        href="/about?section=experience"
-        className="mb-3 hidden text-[10px] uppercase tracking-[.18em] text-[var(--deep)] underline-offset-4 underline hover:no-underline sm:block"
-      >
-        View all
-      </Link>
+      <div className="hidden sm:block">
+        <AnimatedLink
+          href="/about?section=experience"
+          className="mb-3 hidden text-[10px] uppercase tracking-[.18em] text-[var(--deep)] sm:block"
+        >
+          View all
+        </AnimatedLink>
+      </div>
     </motion.div>
 
     <div className="flex flex-col gap-10 sm:gap-12">
@@ -57,7 +60,7 @@ export const ExperienceSnapshot = () => (
         >
           {/* Logo and duration */}
           <div className="flex w-20 shrink-0 flex-col items-start sm:w-32">
-            <div className="flex h-14 w-full items-center sm:h-24">
+            <div className="flex h-14 w-full items-center sm:h-20">
               <Image
                 src={item.companyLogo}
                 alt=""
@@ -92,15 +95,11 @@ export const ExperienceSnapshot = () => (
       ))}
     </div>
 
-    <Link
+    <AnimatedLink
       href="/about?section=experience"
       className="group mt-10 flex w-fit items-center gap-3 text-[10px] uppercase tracking-[.18em] text-[var(--deep)] sm:hidden"
     >
       Explore full experience
-      <ArrowUpRight
-        size={14}
-        className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-      />
-    </Link>
+    </AnimatedLink>
   </div>
 );
