@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { ScrollToTop } from "../components/shared/scroll-to-top";
 import { portfolioTheme } from "../components/shared/theme";
+import { SeoContent } from "../components/shared/seo-content";
+import { alternateNames, personName, siteDescription, siteUrl, socialProfiles } from "../lib/site";
 
 const bebasNeue = localFont({
   src: "../public/fonts/BebasNeue/BebasNeue-Regular.ttf",
@@ -11,23 +13,38 @@ const bebasNeue = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-iftekhar.vercel.app"),
+  metadataBase: new URL(siteUrl),
 
-  title: "Iftekhar Hossain • Software Engineer",
-  description:
-    "Software Engineer specializing in Next.js, React, Express.js, and TypeScript",
+  title: {
+    default: `${personName} | Software Engineer`,
+    template: `%s | ${personName}`,
+  },
+  description: siteDescription,
+  applicationName: `${personName} Portfolio`,
+  keywords: [
+    personName,
+    ...alternateNames,
+    "software engineer",
+    "Next.js developer",
+    "React developer",
+    "TypeScript developer",
+  ],
+  authors: [{ name: personName, url: siteUrl }],
+  creator: personName,
+  publisher: personName,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
 
   openGraph: {
-    title: "Iftekhar Hossain • Software Engineer",
-    description:
-      "Software Engineer specializing in Next.js, React, Express.js, and TypeScript",
-    siteName: "Iftekhar Hossain • Portfolio",
+    title: `${personName} | Software Engineer`,
+    description: siteDescription,
+    siteName: `${personName} Portfolio`,
     images: [
       {
         url: "/og-image.webp",
         width: 1200,
         height: 630,
-        alt: "Iftekhar Hossain • Software Engineer",
+        alt: `${personName} — Software Engineer`,
       },
     ],
     type: "website",
@@ -35,9 +52,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Iftekhar Hossain • Software Engineer",
-    description:
-      "Software Engineer specializing in Next.js, React, Express.js, and TypeScript",
+    title: `${personName} | Software Engineer`,
+    description: siteDescription,
     images: ["/og-image.webp"],
   },
 
@@ -86,6 +102,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="bg-[var(--bg)]">
         <ScrollToTop />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  "@id": `${siteUrl}/#person`,
+                  name: personName,
+                  alternateName: alternateNames,
+                  url: siteUrl,
+                  jobTitle: "Software Engineer",
+                  description: siteDescription,
+                  sameAs: socialProfiles,
+                  knowsAbout: ["Next.js", "React", "React Native", "TypeScript", "Express.js"],
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": `${siteUrl}/#website`,
+                  url: siteUrl,
+                  name: `${personName} Portfolio`,
+                  description: siteDescription,
+                  inLanguage: "en",
+                  about: { "@id": `${siteUrl}/#person` },
+                },
+              ],
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+        <SeoContent page="home" />
         <div className="min-h-screen w-full">{children}</div>
       </body>
     </html>

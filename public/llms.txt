@@ -1,0 +1,18 @@
+# Md. Iftekhar Hossain — Portfolio
+
+> The personal portfolio of Md. Iftekhar Hossain (also known as Iftekhar Hossain), a software engineer specializing in Next.js, React, React Native, TypeScript, Node.js, and Express.js.
+
+## Important pages
+
+- [Home](https://portfolio-iftekhar.vercel.app/): Overview, technology stack, experience, selected work, and contact links.
+- [About](https://portfolio-iftekhar.vercel.app/about): Background, experience, education, and contact information.
+- [Selected projects](https://portfolio-iftekhar.vercel.app/selected-projects): Project details for Exambinary, Pawslyf, PlayrPadel, and CDMB.
+
+## Identity
+
+- Name: Md. Iftekhar Hossain
+- Alternate name: Iftekhar Hossain
+- Role: Software Engineer
+- GitHub: https://github.com/Iftekhar16
+- LinkedIn: https://linkedin.com/in/iftekhar16/
+- Behance: https://behance.net/iftekharhossain9

@@ -1,12 +1,14 @@
-"use client";
+import type { Metadata } from "next";
+import { ResponsiveSelectedProjectsPage } from "../../components/selected-projects/selected-projects-page";
+import { SeoContent } from "../../components/shared/seo-content";
+import { personName, siteUrl } from "../../lib/site";
 
-import { SelectedProjectsView } from "../../components/selected-projects/selected-projects-view";
-import { MobileSelectedProjectsView } from "../../components/mobile/mobile-selected-projects-view";
-import { useDesktopLayout } from "../../components/shared/use-desktop-layout";
-
-const Page = () => {
-  const isDesktop = useDesktopLayout();
-  if (isDesktop === null) return null;
-  return isDesktop ? <SelectedProjectsView /> : <MobileSelectedProjectsView />;
+export const metadata: Metadata = {
+  title: `Selected Projects by ${personName}`,
+  description: `Explore selected software engineering projects by ${personName}, including Exambinary, Pawslyf, PlayrPadel, and CDMB.`,
+  alternates: { canonical: `${siteUrl}/selected-projects` },
 };
-export default Page;
+
+export default function Page() {
+  return <><SeoContent page="projects" /><ResponsiveSelectedProjectsPage /></>;
+}
