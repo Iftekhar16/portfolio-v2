@@ -1,31 +1,19 @@
+import { experience } from "@/lib/data";
+import { getDuration } from "@/lib/hooks/getDuration";
 import { motion } from "framer-motion";
-
-const experience = [
-  {
-    role: "Software Engineer II",
-    company: "Nexulyze",
-    period: "June 2026 - Present",
-    description:
-      "Developing Pawslyf across web, mobile, and backend systems, with a focus on appointment booking, staff and role management, and service management.",
-  },
-  {
-    role: "Junior Software Engineer",
-    company: "ExamBinary (formerly NeovoTech)",
-    period: "November 2024 - June 2026",
-    description:
-      "Developed ExamBinary modules for exam creation, automated grading, lesson planning, classroom management, and parent progress tracking. Also developed Playr Padel's booking and management portal.",
-  },
-  {
-    role: "Intern",
-    company: "NeovoTech",
-    period: "August 2024 - November 2024",
-    description:
-      "Developed and debugged modules with senior engineers, collaborated with the team using Git, and adapted to project structures and coding standards.",
-  },
-];
+import Image from "next/image";
 
 export const Experience = () => (
   <div className="w-full max-w-5xl">
+    <svg aria-hidden="true" className="absolute size-0">
+      <defs>
+        <filter id="press-ink-filter" colorInterpolationFilters="sRGB">
+          <feFlood floodColor="var(--ink)" />
+          <feComposite in2="SourceAlpha" operator="in" />
+        </filter>
+      </defs>
+    </svg>
+
     <motion.p
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -35,6 +23,7 @@ export const Experience = () => (
     >
       02 / 04 Experience
     </motion.p>
+
     <motion.h2
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -44,6 +33,7 @@ export const Experience = () => (
     >
       EXPERIENCE
     </motion.h2>
+
     <div className="relative">
       {experience.map((item, index) => (
         <motion.article
@@ -58,7 +48,7 @@ export const Experience = () => (
           }}
           className="relative flex first:pt-0 last:border-0"
         >
-          <div className="relative w-8 shrink-0 self-stretch">
+          {/* <div className="relative w-8 shrink-0 self-stretch">
             <div
               className={`w-[1px] bg-[var(--ink)]/50 ${
                 index === experience.length - 1
@@ -66,31 +56,59 @@ export const Experience = () => (
                   : "h-full"
               }`}
             />
-            {/* <div className="absolute top-0 -left-1/2"> */}
-            <div className="size-3 bg-[var(--ink)] rounded-full aspect-square absolute top-2.5 -left-1.5" />
+
+            <div className="absolute top-2.5 -left-1.5 size-3 aspect-square rounded-full bg-[var(--ink)]" />
+
             {index === 0 && (
-              <div className="size-6 border border-[var(--ink)] rounded-full aspect-square absolute top-1 -left-3" />
+              <div className="absolute top-1 -left-3 size-6 aspect-square rounded-full border border-[var(--ink)]" />
             )}
-          </div>
-          {/* </div> */}
+          </div> */}
 
           <div
-            className={`w-full pb-7 mb-7 ${index !== experience.length - 1 ? "border-b border-[var(--ink)]/50" : ""}`}
+            className={`mb-7 flex flex-col md:flex-row w-full gap-7 md:gap-5 pb-7 ${
+              index !== experience.length - 1
+                ? "border-b border-[var(--ink)]/50"
+                : ""
+            }`}
           >
-            <div className="mb-1 flex flex-col sm:flex-row sm:justify-between sm:gap-4">
-              <h3 className="text-3xl font-medium tracking-[.5em] text-[var(--ink)]">
-                {item.role}
-              </h3>
-              <span className="text-[10px] uppercase tracking-[.14em] text-[var(--deep)]">
+            <div className="flex w-52 shrink-0 flex-col items-start justify-center gap-2">
+              <Image
+                src={item.companyLogo}
+                alt=""
+                width={100}
+                height={100}
+                draggable={false}
+                className="pointer-events-none h-10 w-auto object-contain"
+                style={{ filter: "url(#press-ink-filter)" }}
+              />
+
+              <span className="mt-3 text-[10px] uppercase tracking-[.14em] text-[var(--ink)]">
                 {item.period}
               </span>
+              <span className="text-[9px] uppercase tracking-[.1em] text-[var(--deep)]">
+                {getDuration(item.startDate, item.endDate)}
+              </span>
             </div>
-            <p className="mb-5 text-xs tracking-[.10em] text-[var(--deep)]">
-              {item.company}
-            </p>
-            <p className="max-w-2xl text-sm leading-relaxed text-[var(--ink)]">
-              {item.description}
-            </p>
+
+            <div className="w-full">
+              <div className="mb-1 flex flex-col sm:flex-row sm:justify-between sm:gap-4">
+                <h3 className="text-3xl font-medium tracking-[.5em] text-[var(--ink)]">
+                  {item.role}
+                </h3>
+
+                {/* <span className="text-[10px] uppercase tracking-[.14em] text-[var(--deep)]">
+                  {item.period}
+                </span> */}
+              </div>
+
+              <p className="mb-5 text-xs tracking-[.10em] text-[var(--deep)]">
+                {item.company}
+              </p>
+
+              <p className="max-w-2xl text-sm leading-relaxed text-[var(--ink)]">
+                {item.description}
+              </p>
+            </div>
           </div>
         </motion.article>
       ))}

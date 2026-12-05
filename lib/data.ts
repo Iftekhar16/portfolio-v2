@@ -44,35 +44,35 @@ export const projects: Project[] = [
     press: [
       {
         name: "The Daily Campus",
-        image: "/press/the-daily-campus.png",
+        image: "/images/press/the-daily-campus.png",
       },
       {
         name: "The Business Standard",
-        image: "/press/the-business-standard.png",
+        image: "/images/press/the-business-standard.png",
       },
       {
         name: "Janakantha",
-        image: "/press/janakantha.png",
+        image: "/images/press/janakantha.png",
       },
       {
         name: "Channel 24",
-        image: "/press/channel24.png",
+        image: "/images/press/channel24.png",
       },
       {
         name: "Barta Xpress 24",
-        image: "/press/bartaXpress24.png",
+        image: "/images/press/bartaXpress24.png",
       },
       {
         name: "Kaler Kantho",
-        image: "/press/kaler-kantho.png",
+        image: "/images/press/kaler-kantho.png",
       },
       {
         name: "Prothom Alo",
-        image: "/press/prothom-alo.png",
+        image: "/images/press/prothom-alo.png",
       },
       {
         name: "Shomokal",
-        image: "/press/shomokal.png",
+        image: "/images/press/shomokal.png",
       },
     ],
   },
@@ -254,5 +254,37 @@ export const showcase = [
     href: "https://www.behance.net/gallery/188469437/Escape-3D-Resort-Render",
     subtitle:
       "3D architectural resort render exploring atmospheric dusk-to-night lighting, poolside ambiance, and tropical environment",
+  },
+];
+
+export const experience = [
+  {
+    role: "Software Engineer II",
+    company: "Nexulyze",
+    companyLogo: "/images/logos/nexulyze.png",
+    period: "Jun 2026 - Present",
+    startDate: new Date(2026, 5),
+    description:
+      "Developing Pawslyf across web, mobile, and backend systems, with a focus on appointment booking, staff and role management, and service management.",
+  },
+  {
+    role: "Junior Software Engineer",
+    company: "ExamBinary (formerly NeovoTech)",
+    companyLogo: "/images/logos/exambinary.png",
+    period: "Nov 2024 - Jun 2026",
+    startDate: new Date(2024, 10),
+    endDate: new Date(2026, 5),
+    description:
+      "Developed ExamBinary modules for exam creation, automated grading, lesson planning, classroom management, and parent progress tracking. Also developed Playr Padel's booking and management portal.",
+  },
+  {
+    role: "Intern",
+    company: "NeovoTech",
+    companyLogo: "/images/logos/neovotech.png",
+    period: "Aug 2024 - Nov 2024",
+    startDate: new Date(2024, 7),
+    endDate: new Date(2024, 10),
+    description:
+      "Developed and debugged modules with senior engineers, collaborated with the team using Git, and adapted to project structures and coding standards.",
   },
 ];
