@@ -179,6 +179,8 @@ export const skillGroups = [
   {
     name: "UI & Styling",
     items: [
+      ["HTML", "html5"],
+      ["CSS", "css3"],
       ["Tailwind CSS", "tailwindcss"],
       ["Motion", "motion"],
       ["shadcn/ui", "shadcnui"],

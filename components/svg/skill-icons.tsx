@@ -1,4 +1,6 @@
 export const skillIcons: Record<string, string> = {
+  html5: "/icons/html5.svg",
+  css3: "/icons/css3.svg",
   nextdotjs: "/icons/nextdotjs.svg",
   react: "/icons/react.svg",
   motion: "/icons/motion.svg",

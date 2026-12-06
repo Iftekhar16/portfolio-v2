@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { experience } from "../../lib/data";
 import { getDuration } from "../../lib/hooks/getDuration";
 import { AnimatedLink } from "../shared/animated-link";

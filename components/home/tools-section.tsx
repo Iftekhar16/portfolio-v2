@@ -20,7 +20,7 @@ export const ToolsSection = () => (
           key={group.name}
           className="grid gap-3 border-x-0 border-t-0 py-0 sm:grid-cols-[190px_1fr] sm:items-center"
         >
-          <h3 className="mb-2 lg:mb-4 text-lg uppercase tracking-[.12em] text-[var(--ink)]">
+          <h3 className="mb-2 lg:mb-4 text-lg uppercase !tracking-[.07em] text-[var(--ink)]">
             {group.name}
           </h3>
 
