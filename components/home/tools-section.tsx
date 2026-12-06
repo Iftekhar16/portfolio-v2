@@ -5,7 +5,7 @@ import { skillGroups } from "../../lib/data";
 import { skillIcons } from "../svg/skill-icons";
 
 export const ToolsSection = () => (
-  <div className="mx-auto">
+  <div className="">
     <p className="mb-4 text-[10px] uppercase tracking-[.2em] text-[var(--deep)]">
       Tools of the trade
     </p>
