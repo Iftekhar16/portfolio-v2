@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Cursor } from "./cursor";
-import { InkBackground } from "./ink-background";
+import { InkBackground, notifyInkScroll } from "./ink-background";
 import { portfolioTheme } from "./theme";
 
 const INK_COLORS: [string, string] = [
@@ -12,6 +13,15 @@ const INK_COLORS: [string, string] = [
 
 export const ThemeCanvas = ({ children }: { children: React.ReactNode }) => {
   const [cloudsVisible, setCloudsVisible] = useState(false);
+  const pathname = usePathname();
+  const previousPathname = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+
+    previousPathname.current = pathname;
+    notifyInkScroll();
+  }, [pathname]);
 
   useEffect(() => {
     let firstFrame: number | undefined;

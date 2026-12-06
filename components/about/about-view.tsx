@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Header } from "../shared/header";
-import { ThemeCanvas } from "../shared/theme-canvas";
 import { Contact } from "./contact";
 import { Education } from "./education";
 import { Experience } from "./experience";
@@ -72,7 +71,7 @@ export const AboutView = () => {
   }, [active, goTo]);
 
   return (
-    <ThemeCanvas>
+    <>
       <Header />
       <nav className="fixed right-[6vw] top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end 2xl:flex">
         {labels.map((label, index) => (
@@ -112,6 +111,6 @@ export const AboutView = () => {
           </motion.section>
         </AnimatePresence>
       </main>
-    </ThemeCanvas>
+    </>
   );
 };

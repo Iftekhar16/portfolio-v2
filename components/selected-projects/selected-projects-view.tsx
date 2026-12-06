@@ -4,7 +4,6 @@ import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "../../lib/data";
 import { Header } from "../shared/header";
-import { ThemeCanvas } from "../shared/theme-canvas";
 import { ProjectDetail } from "./project-detail";
 import { notifyInkScroll } from "../shared/ink-background";
 
@@ -88,7 +87,7 @@ export const SelectedProjectsView = () => {
 
   const project = projects[active];
   return (
-    <ThemeCanvas>
+    <>
       <Header />
       <nav className="fixed right-[6vw] top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end 2xl:flex">
         {projects.map((item, index) => (
@@ -116,6 +115,6 @@ export const SelectedProjectsView = () => {
           <ProjectDetail key={project.slug} project={project} />
         </AnimatePresence>
       </main>
-    </ThemeCanvas>
+    </>
   );
 };

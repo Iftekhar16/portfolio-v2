@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { Header } from "../components/shared/header";
-import { ThemeCanvas } from "../components/shared/theme-canvas";
 
 export default function NotFound() {
   return (
-    <ThemeCanvas>
+    <>
       <Header />
       <main className="relative z-10 flex min-h-screen items-center justify-center px-6 py-24">
         <section className="flex flex-col items-center text-center">
@@ -24,6 +23,6 @@ export default function NotFound() {
           </Link>
         </section>
       </main>
-    </ThemeCanvas>
+    </>
   );
 }

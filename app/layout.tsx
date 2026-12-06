@@ -4,6 +4,7 @@ import "./globals.css";
 import { ScrollToTop } from "../components/shared/scroll-to-top";
 import { portfolioTheme } from "../components/shared/theme";
 import { SeoContent } from "../components/shared/seo-content";
+import { ThemeCanvas } from "../components/shared/theme-canvas";
 import { alternateNames, personName, siteDescription, siteUrl, socialProfiles } from "../lib/site";
 
 const bebasNeue = localFont({
@@ -133,7 +134,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <SeoContent page="home" />
-        <div className="min-h-screen w-full">{children}</div>
+        <div className="min-h-screen w-full">
+          <ThemeCanvas>{children}</ThemeCanvas>
+        </div>
       </body>
     </html>
   );

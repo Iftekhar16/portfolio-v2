@@ -230,7 +230,12 @@ const hexToRgb = (hex: string) => {
   );
 };
 
-const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
+const compile = (
+  gl: WebGL2RenderingContext,
+  type: number,
+  source: string,
+  checkStatus = true,
+) => {
   const shader = gl.createShader(type);
 
   if (!shader) return null;
@@ -238,7 +243,10 @@ const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
 
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+  // Firefox can expose KHR_parallel_shader_compile. In that case, querying
+  // COMPILE_STATUS here would synchronously wait for the expensive shader
+  // compilation and undo the point of the extension.
+  if (checkStatus && !gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
     gl.deleteShader(shader);
     return null;
   }
@@ -279,15 +287,31 @@ export const InkBackground = ({
   }, []);
 
   useEffect(() => {
+    let disposed = false;
+    let compileFrame = 0;
+    let runtimeCleanup: (() => void) | undefined;
+    let initializationCleanup: (() => void) | undefined;
     const canvas = canvasRef.current;
 
-    const gl = canvas?.getContext("webgl2", {
-      antialias: false,
-      alpha: false,
-      powerPreference: "high-performance",
-    });
+    if (!canvas) return;
 
-    if (!canvas || !gl) return;
+    // Firefox can spend several seconds compiling this intentionally detailed
+    // fragment shader when compilation is queried synchronously. Chrome and
+    // every other browser retain the existing path exactly as-is.
+    const isFirefox = /Firefox\//.test(navigator.userAgent);
+
+    const initializeWebGL = () => {
+      const gl = canvas.getContext("webgl2", {
+        antialias: false,
+        alpha: false,
+        powerPreference: "high-performance",
+      });
+
+      if (!gl || disposed) return;
+
+      const parallelCompile = isFirefox
+        ? gl.getExtension("KHR_parallel_shader_compile")
+        : null;
 
     // Treat tablets and mobile devices as compact screens.
     const isCompact = window.matchMedia("(max-width: 1024px)").matches;
@@ -299,8 +323,18 @@ export const InkBackground = ({
         )
       : fragmentShader;
 
-    const vertex = compile(gl, gl.VERTEX_SHADER, vertexShader);
-    const fragment = compile(gl, gl.FRAGMENT_SHADER, shaderSource);
+    const vertex = compile(
+      gl,
+      gl.VERTEX_SHADER,
+      vertexShader,
+      !parallelCompile,
+    );
+    const fragment = compile(
+      gl,
+      gl.FRAGMENT_SHADER,
+      shaderSource,
+      !parallelCompile,
+    );
 
     if (!vertex || !fragment) return;
 
@@ -312,47 +346,71 @@ export const InkBackground = ({
     gl.attachShader(program, fragment);
     gl.linkProgram(program);
 
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    const initialize = () => {
+      if (disposed) return;
 
-    const buffer = gl.createBuffer();
+      // Do not ask Firefox for compile/link status until the driver reports
+      // that its parallel work is complete. That keeps the main thread
+      // responsive while preserving the exact shader source and output.
+      if (
+        parallelCompile &&
+        !gl.getProgramParameter(
+          program,
+          parallelCompile.COMPLETION_STATUS_KHR,
+        )
+      ) {
+        compileFrame = requestAnimationFrame(initialize);
+        return;
+      }
 
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-      gl.STATIC_DRAW,
-    );
+      if (
+        !gl.getProgramParameter(program, gl.LINK_STATUS) ||
+        (parallelCompile &&
+          (!gl.getShaderParameter(vertex, gl.COMPILE_STATUS) ||
+            !gl.getShaderParameter(fragment, gl.COMPILE_STATUS)))
+      ) {
+        return;
+      }
 
-    gl.useProgram(program);
+      const buffer = gl.createBuffer();
 
-    const position = gl.getAttribLocation(program, "a_position");
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+        gl.STATIC_DRAW,
+      );
 
-    const resolution = gl.getUniformLocation(program, "u_resolution");
-    const time = gl.getUniformLocation(program, "u_time");
-    const colorA = gl.getUniformLocation(program, "u_color_a");
-    const colorB = gl.getUniformLocation(program, "u_color_b");
-    const backgroundColor = gl.getUniformLocation(program, "u_background");
-    const strength = gl.getUniformLocation(program, "u_strength");
-    const cloudCount = gl.getUniformLocation(program, "u_cloud_count");
+      gl.useProgram(program);
 
-    gl.uniform3fv(colorA, hexToRgb(colors[0]));
-    gl.uniform3fv(colorB, hexToRgb(colors[1]));
-    gl.uniform3fv(backgroundColor, hexToRgb(background));
+      const position = gl.getAttribLocation(program, "a_position");
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
-    gl.uniform1f(
-      strength,
-      intensity === "subtle" ? 0.68 : intensity === "strong" ? 1.18 : 1,
-    );
+      const resolution = gl.getUniformLocation(program, "u_resolution");
+      const time = gl.getUniformLocation(program, "u_time");
+      const colorA = gl.getUniformLocation(program, "u_color_a");
+      const colorB = gl.getUniformLocation(program, "u_color_b");
+      const backgroundColor = gl.getUniformLocation(program, "u_background");
+      const strength = gl.getUniformLocation(program, "u_strength");
+      const cloudCount = gl.getUniformLocation(program, "u_cloud_count");
+
+      gl.uniform3fv(colorA, hexToRgb(colors[0]));
+      gl.uniform3fv(colorB, hexToRgb(colors[1]));
+      gl.uniform3fv(backgroundColor, hexToRgb(background));
+
+      gl.uniform1f(
+        strength,
+        intensity === "subtle" ? 0.68 : intensity === "strong" ? 1.18 : 1,
+      );
 
     // Always render exactly 2 clouds on compact screens.
-    gl.uniform1f(cloudCount, isCompact ? 2 : Math.min(5, Math.max(1, count)));
+      gl.uniform1f(cloudCount, isCompact ? 2 : Math.min(5, Math.max(1, count)));
 
     // Bound shader work on high-density displays.
-    const maxPixels = isCompact ? 560_000 : 1_600_000;
+      const maxPixels = isCompact ? 560_000 : 1_600_000;
 
-    const resize = () => {
+      const resize = () => {
       const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
       const viewportHeight =
         window.visualViewport?.height ?? window.innerHeight;
@@ -369,16 +427,16 @@ export const InkBackground = ({
       canvas.height = Math.max(1, Math.floor(viewportHeight * ratio));
 
       gl.viewport(0, 0, canvas.width, canvas.height);
-    };
+      };
 
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
 
-    let scrollBurstStarted = -Infinity;
-    let isScrolling = false;
-    let scrollEndTimeout: ReturnType<typeof setTimeout>;
+      let scrollBurstStarted = -Infinity;
+      let isScrolling = false;
+      let scrollEndTimeout: ReturnType<typeof setTimeout>;
 
-    const handlePortfolioScroll = () => {
+      const handlePortfolioScroll = () => {
       if (!isScrolling) {
         scrollBurstStarted = performance.now();
         isScrolling = true;
@@ -389,25 +447,25 @@ export const InkBackground = ({
       scrollEndTimeout = setTimeout(() => {
         isScrolling = false;
       }, 120);
-    };
+      };
 
     // Scroll boost works on desktop, tablets, and mobile.
-    window.addEventListener("portfolio:scroll", handlePortfolioScroll);
-    window.addEventListener("scroll", handlePortfolioScroll, {
-      passive: true,
-    });
+      window.addEventListener("portfolio:scroll", handlePortfolioScroll);
+      window.addEventListener("scroll", handlePortfolioScroll, {
+        passive: true,
+      });
 
-    let frame = 0;
-    let lastFrame = performance.now();
-    let lastRender = 0;
-    let animationTime = 0;
-    let elapsed = 0;
-    let hasPainted = false;
+      let frame = 0;
+      let lastFrame = performance.now();
+      let lastRender = 0;
+      let animationTime = 0;
+      let elapsed = 0;
+      let hasPainted = false;
 
-    const animationDuration = 3;
-    const easing = cubicBezier(0.16, 1, 0.3, 1);
+      const animationDuration = 3;
+      const easing = cubicBezier(0.16, 1, 0.3, 1);
 
-    const draw = (now: number) => {
+      const draw = (now: number) => {
       if (isCompact && now - lastRender < 1000 / 45) {
         frame = requestAnimationFrame(draw);
         return;
@@ -445,23 +503,43 @@ export const InkBackground = ({
       }
 
       frame = requestAnimationFrame(draw);
+      };
+
+      frame = requestAnimationFrame(draw);
+
+      runtimeCleanup = () => {
+        cancelAnimationFrame(frame);
+        clearTimeout(scrollEndTimeout);
+        window.removeEventListener("resize", resize);
+        window.removeEventListener("portfolio:scroll", handlePortfolioScroll);
+        window.removeEventListener("scroll", handlePortfolioScroll);
+        gl.deleteBuffer(buffer);
+      };
     };
 
-    frame = requestAnimationFrame(draw);
+    initialize();
 
-    return () => {
-      cancelAnimationFrame(frame);
-
-      clearTimeout(scrollEndTimeout);
-
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("portfolio:scroll", handlePortfolioScroll);
-      window.removeEventListener("scroll", handlePortfolioScroll);
-
+    initializationCleanup = () => {
+      disposed = true;
+      cancelAnimationFrame(compileFrame);
+      runtimeCleanup?.();
       gl.deleteProgram(program);
       gl.deleteShader(vertex);
       gl.deleteShader(fragment);
-      gl.deleteBuffer(buffer);
+    };
+    };
+
+    let idleCallback = 0;
+    if (isFirefox && "requestIdleCallback" in window) {
+      idleCallback = window.requestIdleCallback(initializeWebGL);
+    } else {
+      initializeWebGL();
+    }
+
+    return () => {
+      disposed = true;
+      if (idleCallback) window.cancelIdleCallback(idleCallback);
+      initializationCleanup?.();
     };
   }, [
     background,

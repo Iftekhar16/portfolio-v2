@@ -4,9 +4,14 @@ const titleLines = ["IFTEKHAR", "HOSSAIN"];
 
 export const Hero = ({ ready }: { ready: boolean }) => (
   <div className="mx-auto">
-    <p className="mb-3 ml-0.5 text-[10px] uppercase tracking-[.25em] text-[var(--deep)]">
+    <motion.p
+      initial={{ opacity: 0, y: 10 }}
+      animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+      transition={{ delay: 0.2, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="mb-3 ml-0.5 text-[10px] uppercase tracking-[.25em] text-[var(--deep)]"
+    >
       Hey! It&apos;s
-    </p>
+    </motion.p>
     <motion.h1 className="text-[clamp(3.8rem,12vw,9.5rem)] font-black leading-[.82] tracking-[-.09em] text-[var(--ink)]">
       {titleLines.map((line, lineIndex) => (
         <span

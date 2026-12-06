@@ -10,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <><SeoContent page="projects" /><ResponsiveSelectedProjectsPage /></>;
+  return (
+    <>
+      <SeoContent page="projects" />
+      <ResponsiveSelectedProjectsPage />
+    </>
+  );
 }

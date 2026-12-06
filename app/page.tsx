@@ -9,11 +9,11 @@ import { ToolsSection } from "../components/home/tools-section";
 import { Overview } from "../components/home/overview";
 import { DesignShowcase } from "../components/home/design-showcase";
 import { Header } from "../components/shared/header";
-import { ThemeCanvas } from "../components/shared/theme-canvas";
 import { MobileHomeView } from "../components/mobile/mobile-home-view";
 import { useDesktopLayout } from "../components/shared/use-desktop-layout";
 import { notifyInkScroll } from "../components/shared/ink-background";
 import { ExperienceSnapshot } from "../components/home/experience-snapshot";
+import { PageLoader } from "../components/shared/page-loader";
 
 const sections = [
   "intro",
@@ -25,14 +25,15 @@ const sections = [
   "contact",
 ];
 
-const HomeView = () => {
+const HomeView = ({ loaderDone }: { loaderDone: boolean }) => {
   const [active, setActive] = useState(0);
-  const [ready, setReady] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const lock = useRef(false);
 
   const goTo = useCallback(
     (next: number) => {
+      if (!loaderDone) return;
+
       const target = Math.max(0, Math.min(sections.length - 1, next));
       if (target === active || lock.current) return;
 
@@ -44,11 +45,10 @@ const HomeView = () => {
         lock.current = false;
       }, 560);
     },
-    [active],
+    [active, loaderDone],
   );
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 520);
     const wheel = (event: WheelEvent) => {
       event.preventDefault();
       if (Math.abs(event.deltaY) > 8)
@@ -79,7 +79,6 @@ const HomeView = () => {
     window.addEventListener("keydown", key);
 
     return () => {
-      clearTimeout(timer);
       window.removeEventListener("wheel", wheel);
       window.removeEventListener("touchstart", touchBegin);
       window.removeEventListener("touchend", touchEnd);
@@ -88,7 +87,7 @@ const HomeView = () => {
   }, [active, goTo]);
 
   return (
-    <ThemeCanvas>
+    <>
       <Header />
       <nav className="fixed right-[6vw] top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end 2xl:flex">
         {sections.map((name, index) => (
@@ -122,7 +121,7 @@ const HomeView = () => {
             transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
             className="w-full max-w-6xl"
           >
-            {active === 0 && <Hero ready={ready} />}
+            {active === 0 && <Hero ready={loaderDone} />}
             {active === 1 && <Overview />}
             {active === 2 && <ToolsSection />}
             {active === 3 && <ExperienceSnapshot />}
@@ -141,14 +140,29 @@ const HomeView = () => {
           </span>
         </div>
       )}
-    </ThemeCanvas>
+    </>
   );
 };
 
-const Page = () => {
+const Page = ({ loaderDone }: { loaderDone: boolean }) => {
   const isDesktop = useDesktopLayout();
   if (isDesktop === null) return null;
-  return isDesktop ? <HomeView /> : <MobileHomeView />;
+  return isDesktop ? (
+    <HomeView loaderDone={loaderDone} />
+  ) : (
+    <MobileHomeView loaderDone={loaderDone} />
+  );
 };
 
-export default Page;
+const HomePage = () => {
+  const [loaderDone, setLoaderDone] = useState(false);
+
+  return (
+    <>
+      <Page loaderDone={loaderDone} />
+      {!loaderDone && <PageLoader onComplete={() => setLoaderDone(true)} />}
+    </>
+  );
+};
+
+export default HomePage;
