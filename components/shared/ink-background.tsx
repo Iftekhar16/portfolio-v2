@@ -138,40 +138,62 @@ void main() {
 
   float farInk = 0.0;
 
-  farInk += plume(
-  p,
-  vec2(-0.38 + sin(t * 0.07) * 0.08, 0.18 + cos(t * 0.05) * 0.12),
-  0.78, t * 0.65, 2.0
-) * 0.42 * step(0.5, u_cloud_count);
+#ifdef MOBILE
 
-#ifndef MOBILE
-farInk += plume(
-  p,
-  vec2(0.4 + cos(t * 0.045) * 0.12, -0.08 + sin(t * 0.06) * 0.08),
-  0.74, t * 0.6, 8.0
-) * 0.38 * step(1.5, u_cloud_count);
+  // Cloud 1: Top-middle left.
+  farInk += plume(
+    p,
+    vec2(-0.18 + sin(t * 0.07) * 0.06, 0.24 + cos(t * 0.05) * 0.06),
+    0.78, t * 0.65, 2.0
+  ) * 0.42 * step(0.5, u_cloud_count);
+
+#else
+
+  farInk += plume(
+    p,
+    vec2(-0.38 + sin(t * 0.07) * 0.08, 0.18 + cos(t * 0.05) * 0.12),
+    0.78, t * 0.65, 2.0
+  ) * 0.42 * step(0.5, u_cloud_count);
+
+  farInk += plume(
+    p,
+    vec2(0.4 + cos(t * 0.045) * 0.12, -0.08 + sin(t * 0.06) * 0.08),
+    0.74, t * 0.6, 8.0
+  ) * 0.38 * step(1.5, u_cloud_count);
+
 #endif
 
-float nearInk = 0.0;
+  float nearInk = 0.0;
 
-nearInk += plume(
-  p,
-  vec2(-0.44 + sin(t * 0.11) * 0.18, -0.18 + cos(t * 0.09) * 0.13),
-  0.48, t, 13.0
-) * 0.9 * step(2.5, u_cloud_count);
+#ifdef MOBILE
 
-#ifndef MOBILE
-nearInk += plume(
-  p,
-  vec2(0.3 + cos(t * 0.08) * 0.2, 0.27 + sin(t * 0.1) * 0.16),
-  0.52, t * 0.92, 23.0
-) * 0.82 * step(3.5, u_cloud_count);
+  // Cloud 2: Bottom-middle right.
+  nearInk += plume(
+    p,
+    vec2(0.18 + cos(t * 0.08) * 0.06, -0.24 + sin(t * 0.1) * 0.06),
+    0.52, t * 0.92, 23.0
+  ) * 0.82 * step(1.5, u_cloud_count);
 
-nearInk += plume(
-  p,
-  vec2(0.03 + sin(t * 0.065) * 0.25, -0.46 + cos(t * 0.08) * 0.1),
-  0.43, t * 1.08, 31.0
-) * 0.7 * step(4.5, u_cloud_count);
+#else
+
+  nearInk += plume(
+    p,
+    vec2(-0.44 + sin(t * 0.11) * 0.18, -0.18 + cos(t * 0.09) * 0.13),
+    0.48, t, 13.0
+  ) * 0.9 * step(2.5, u_cloud_count);
+
+  nearInk += plume(
+    p,
+    vec2(0.3 + cos(t * 0.08) * 0.2, 0.27 + sin(t * 0.1) * 0.16),
+    0.52, t * 0.92, 23.0
+  ) * 0.82 * step(3.5, u_cloud_count);
+
+  nearInk += plume(
+    p,
+    vec2(0.03 + sin(t * 0.065) * 0.25, -0.46 + cos(t * 0.08) * 0.1),
+    0.43, t * 1.08, 31.0
+  ) * 0.7 * step(4.5, u_cloud_count);
+
 #endif
 
   float detail = fbm(p * 4.2 + flow(p * 1.2, t * 0.7) * 1.3 + t * 0.025);
@@ -239,8 +261,7 @@ export const InkBackground = ({
   const [hasRendered, setHasRendered] = useState(false);
   const [grainLoaded, setGrainLoaded] = useState(false);
 
-  // Preload and decode the grain texture so the fade-in always plays on a
-  // ready image instead of popping in at full opacity on slow connections.
+  // Preload and decode the grain texture.
   useEffect(() => {
     let cancelled = false;
     const img = new Image();
@@ -268,13 +289,16 @@ export const InkBackground = ({
 
     if (!canvas || !gl) return;
 
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const shaderSource = isMobile
+    // Treat tablets and mobile devices as compact screens.
+    const isCompact = window.matchMedia("(max-width: 1024px)").matches;
+
+    const shaderSource = isCompact
       ? fragmentShader.replace(
           "#version 300 es",
           "#version 300 es\n#define MOBILE",
         )
       : fragmentShader;
+
     const vertex = compile(gl, gl.VERTEX_SHADER, vertexShader);
     const fragment = compile(gl, gl.FRAGMENT_SHADER, shaderSource);
 
@@ -322,17 +346,22 @@ export const InkBackground = ({
       intensity === "subtle" ? 0.68 : intensity === "strong" ? 1.18 : 1,
     );
 
-    gl.uniform1f(cloudCount, Math.min(isMobile ? 3 : 5, Math.max(1, count)));
-    // Bound shader work on high-density displays while keeping the same effect.
-    const maxPixels = isMobile ? 560_000 : 1_600_000;
+    // Always render exactly 2 clouds on compact screens.
+    gl.uniform1f(cloudCount, isCompact ? 2 : Math.min(5, Math.max(1, count)));
+
+    // Bound shader work on high-density displays.
+    const maxPixels = isCompact ? 560_000 : 1_600_000;
+
     const resize = () => {
       const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
       const viewportHeight =
         window.visualViewport?.height ?? window.innerHeight;
+
       const pixelBudgetRatio = Math.sqrt(
         maxPixels / (viewportWidth * viewportHeight),
       );
-      const ratio = isMobile
+
+      const ratio = isCompact
         ? Math.min(window.devicePixelRatio || 1, 1)
         : Math.min(window.devicePixelRatio || 1, pixelBudgetRatio, 1.5);
 
@@ -346,14 +375,27 @@ export const InkBackground = ({
     window.addEventListener("resize", resize, { passive: true });
 
     let scrollBurstStarted = -Infinity;
+    let isScrolling = false;
+    let scrollEndTimeout: ReturnType<typeof setTimeout>;
 
     const handlePortfolioScroll = () => {
-      if (window.matchMedia("(max-width: 1024px)").matches) return;
-      scrollBurstStarted = performance.now();
+      if (!isScrolling) {
+        scrollBurstStarted = performance.now();
+        isScrolling = true;
+      }
+
+      clearTimeout(scrollEndTimeout);
+
+      scrollEndTimeout = setTimeout(() => {
+        isScrolling = false;
+      }, 120);
     };
 
+    // Scroll boost works on desktop, tablets, and mobile.
     window.addEventListener("portfolio:scroll", handlePortfolioScroll);
-    window.addEventListener("scroll", handlePortfolioScroll, { passive: true });
+    window.addEventListener("scroll", handlePortfolioScroll, {
+      passive: true,
+    });
 
     let frame = 0;
     let lastFrame = performance.now();
@@ -363,12 +405,10 @@ export const InkBackground = ({
     let hasPainted = false;
 
     const animationDuration = 3;
-    // const easing = cubicBezier(0.274, 0.626, 0, 0.971);
-    // const easing = cubicBezier(0.274, 0.626, 0, 0.971);
     const easing = cubicBezier(0.16, 1, 0.3, 1);
 
     const draw = (now: number) => {
-      if (isMobile && now - lastRender < 1000 / 45) {
+      if (isCompact && now - lastRender < 1000 / 45) {
         frame = requestAnimationFrame(draw);
         return;
       }
@@ -411,6 +451,8 @@ export const InkBackground = ({
 
     return () => {
       cancelAnimationFrame(frame);
+
+      clearTimeout(scrollEndTimeout);
 
       window.removeEventListener("resize", resize);
       window.removeEventListener("portfolio:scroll", handlePortfolioScroll);
