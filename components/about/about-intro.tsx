@@ -14,7 +14,7 @@ export const AboutIntro = () => (
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.66, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-5 text-7xl font-black leading-[.82] tracking-[-.1em] text-[var(--ink)] sm:text-9xl"
+      className="mb-5 text-7xl font-black leading-[.82] tracking-[-.1em] text-[var(--ink)] sm:text-8xl"
     >
       ABOUT
       <br />

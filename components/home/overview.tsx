@@ -14,7 +14,6 @@ export const Overview = () => {
             transition={{ duration: 0.61, ease: [0.22, 1, 0.36, 1] }}
             className="mb-4 text-[10px] uppercase tracking-[.2em] text-[var(--deep)]"
           >
-            {/* A little about me */}
             The journey so far
           </motion.p>
           <motion.h2
@@ -26,7 +25,7 @@ export const Overview = () => {
               delay: 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mb-5 text-6xl font-black tracking-[-.08em] text-[var(--ink)] sm:text-8xl"
+            className="mb-5 text-5xl font-black tracking-[-.08em] text-[var(--ink)] sm:text-7xl"
           >
             OVERVIEW
           </motion.h2>

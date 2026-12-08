@@ -29,7 +29,7 @@ export const Experience = () => (
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-10 text-6xl font-black tracking-[-.09em] text-[var(--ink)] sm:text-8xl"
+      className="mb-10 text-5xl font-black tracking-[-.09em] text-[var(--ink)] sm:text-7xl"
     >
       EXPERIENCE
     </motion.h2>

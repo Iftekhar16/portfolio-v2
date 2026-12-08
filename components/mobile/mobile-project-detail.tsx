@@ -88,7 +88,7 @@ export const MobileProjectDetail = ({ project }: { project: Project }) => (
         delay: STAGGER * 3,
         ease: EASE,
       }}
-      className="mb-5 max-w-lg text-xl leading-tight text-[var(--ink)]"
+      className="mb-5 max-w-lg leading-tight font-light text-[var(--ink)]"
     >
       {project.description}
     </motion.p>

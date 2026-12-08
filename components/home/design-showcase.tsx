@@ -125,7 +125,7 @@ export const DesignShowcase = () => (
             ].join(" ")}
           >
             {/* Image */}
-            <div className="relative h-[30rem] w-full overflow-hidden rounded-xl bg-[var(--ink-color-1)] sm:h-[26rem] lg:h-[25rem] xl:h-[30rem]">
+            <div className="relative h-[30rem] w-full overflow-hidden rounded-xl bg-[var(--ink-color-1)] sm:h-[26rem] lg:h-[25rem] 2xl:h-[30rem]">
               <Image
                 src={item.image}
                 alt=""

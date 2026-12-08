@@ -42,7 +42,7 @@ export const ExperienceSnapshot = () => (
       </div>
     </motion.div>
 
-    <div className="flex flex-col gap-10 sm:gap-12">
+    <div className="flex flex-col gap-10 sm:gap-12 xl:gap-8 2xl:gap-12">
       {experience.map((item, index) => (
         <motion.article
           key={`${item.company}-${item.role}`}
@@ -65,7 +65,7 @@ export const ExperienceSnapshot = () => (
                 width={120}
                 height={120}
                 draggable={false}
-                className="pointer-events-none mb-2 h-10 w-auto max-w-full object-contain opacity-80 sm:h-14"
+                className="pointer-events-none 2xl:mb-2 h-10 w-auto max-w-full object-contain opacity-80 2xl:h-14"
                 style={{ filter: "url(#home-press-ink-filter)" }}
               />
             </div>

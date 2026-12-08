@@ -41,7 +41,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => (
       }}
       className="relative w-fit"
     >
-      <p className="text-7xl font-black tracking-[-.1em] text-[var(--ink)] sm:text-9xl">
+      <p className="text-7xl font-black tracking-[-.1em] text-[var(--ink)] 2xl:text-9xl">
         {project.name}
       </p>
 
