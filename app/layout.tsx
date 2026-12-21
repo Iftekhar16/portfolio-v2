@@ -5,7 +5,13 @@ import { ScrollToTop } from "../components/shared/scroll-to-top";
 import { portfolioTheme } from "../components/shared/theme";
 import { SeoContent } from "../components/shared/seo-content";
 import { ThemeCanvas } from "../components/shared/theme-canvas";
-import { alternateNames, personName, siteDescription, siteUrl, socialProfiles } from "../lib/site";
+import {
+  alternateNames,
+  personName,
+  siteDescription,
+  siteUrl,
+  socialProfiles,
+} from "../lib/site";
 
 const bebasNeue = localFont({
   src: "../public/fonts/BebasNeue/BebasNeue-Regular.ttf",
@@ -15,6 +21,10 @@ const bebasNeue = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+
+  verification: {
+    google: "o9d30xApY-Jdi1zVpi2NrLXwXVZgmpcc9SOJSup87-Q",
+  },
 
   title: {
     default: `${personName} | Software Engineer`,
@@ -131,7 +141,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   jobTitle: "Software Engineer",
                   description: siteDescription,
                   sameAs: socialProfiles,
-                  knowsAbout: ["Next.js", "React", "React Native", "TypeScript", "Express.js"],
+                  knowsAbout: [
+                    "Next.js",
+                    "React",
+                    "React Native",
+                    "TypeScript",
+                    "Express.js",
+                  ],
                 },
                 {
                   "@type": "WebSite",
