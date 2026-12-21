@@ -44,7 +44,7 @@ export const Contact = () => (
     >
       <CopyEmailButton />
       <AnimatedLink
-        href="https://drive.google.com/file/d/1XyWdIysAzKZrBJovNytz8t1QAnir18c4/view?usp=sharing"
+        href="https://drive.google.com/file/d/14EjNubcJzh8UdO2TCaN3T8hv4h7qBzgz/view?usp=sharing"
         target="_blank"
         rel="noreferrer"
         showArrow

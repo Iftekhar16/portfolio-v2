@@ -136,7 +136,7 @@ export const projects: Project[] = [
     ],
     accent: "#e2a39b",
     isArchived: true,
-    status: "Completed project · Website no longer online",
+    status: "Project completed · Website no longer online",
   },
 ];
 

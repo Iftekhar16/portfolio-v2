@@ -4,9 +4,9 @@
 
 ## Important pages
 
-- [Home](https://portfolio-iftekhar.vercel.app/): Overview, technology stack, experience, selected work, and contact links.
-- [About](https://portfolio-iftekhar.vercel.app/about): Background, experience, education, and contact information.
-- [Selected projects](https://portfolio-iftekhar.vercel.app/selected-projects): Project details for Exambinary, Pawslyf, PlayrPadel, and CDMB.
+- [Home](https://iftekharhossain.vercel.app/): Overview, technology stack, experience, selected work, and contact links.
+- [About](https://iftekharhossain.vercel.app/about): Background, experience, education, and contact information.
+- [Selected projects](https://iftekharhossain.vercel.app/selected-projects): Project details for Exambinary, Pawslyf, PlayrPadel, and CDMB.
 
 ## Identity
 

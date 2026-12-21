@@ -1,4 +1,4 @@
-export const siteUrl = "https://portfolio-iftekhar.vercel.app";
+export const siteUrl = "https://iftekharhossain.vercel.app";
 
 export const personName = "Md. Iftekhar Hossain";
 export const alternateNames = ["Iftekhar Hossain", "Md Iftekhar Hossain"];

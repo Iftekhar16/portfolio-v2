@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   applicationName: `${personName} Portfolio`,
+  category: "technology",
   keywords: [
     personName,
     ...alternateNames,
@@ -34,12 +35,25 @@ export const metadata: Metadata = {
   creator: personName,
   publisher: personName,
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 
   openGraph: {
     title: `${personName} | Software Engineer`,
     description: siteDescription,
     siteName: `${personName} Portfolio`,
+    url: siteUrl,
+    locale: "en_US",
+    type: "website",
     images: [
       {
         url: "/og-image.webp",
@@ -48,7 +62,6 @@ export const metadata: Metadata = {
         alt: `${personName} — Software Engineer`,
       },
     ],
-    type: "website",
   },
 
   twitter: {
@@ -128,6 +141,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   description: siteDescription,
                   inLanguage: "en",
                   about: { "@id": `${siteUrl}/#person` },
+                  publisher: { "@id": `${siteUrl}/#person` },
+                },
+                {
+                  "@type": "ProfilePage",
+                  "@id": `${siteUrl}/#profile`,
+                  url: siteUrl,
+                  name: `${personName} | Software Engineer`,
+                  isPartOf: { "@id": `${siteUrl}/#website` },
+                  mainEntity: { "@id": `${siteUrl}/#person` },
                 },
               ],
             }).replace(/</g, "\\u003c"),
